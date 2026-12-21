@@ -19,7 +19,7 @@ from collections.abc import Sequence
 
 from . import __version__
 from .cache import TTLCache
-from .config import Settings, get_settings
+from .config import DEFAULT_CERTFILE, DEFAULT_KEYFILE, Settings, get_settings
 from .errors import UpstreamUnavailable
 from .logsetup import configure_logging, resolve_level
 from .v4client import V4Client, V4Error
@@ -38,8 +38,8 @@ def build_parser() -> argparse.ArgumentParser:
     serve = sub.add_parser("serve", help="run the proxy server")
     serve.add_argument("--host", default=None, help="bind address (default: the HOST setting)")
     serve.add_argument("--port", type=int, default=None, help="bind port (default: the PORT setting)")
-    serve.add_argument("--ssl-cert", default=None, help="TLS certificate file (required in practice; see README)")
-    serve.add_argument("--ssl-key", default=None, help="TLS private key file")
+    serve.add_argument("--ssl-cert", default=None, help="TLS certificate file (default certs/cert.pem if present)")
+    serve.add_argument("--ssl-key", default=None, help="TLS private key file (default certs/key.pem if present)")
     serve.add_argument("--public-base-url", default=None, help="base URL advertised in mirrors.xml")
     serve.add_argument("--reload", action="store_true", help="dev auto-reload")
     _add_logging_flags(serve)
@@ -115,6 +115,9 @@ def cmd_serve(args: argparse.Namespace) -> int:
     port = args.port or settings.port
     ssl_certfile = args.ssl_cert or (str(settings.ssl_certfile) if settings.ssl_certfile else None)
     ssl_keyfile = args.ssl_key or (str(settings.ssl_keyfile) if settings.ssl_keyfile else None)
+    # Nothing configured: use the pair in ./certs if both files are there.
+    if not ssl_certfile and not ssl_keyfile and DEFAULT_CERTFILE.is_file() and DEFAULT_KEYFILE.is_file():
+        ssl_certfile, ssl_keyfile = str(DEFAULT_CERTFILE), str(DEFAULT_KEYFILE)
 
     try:
         # Validated here so a bad --log-level is reported as a usage error (exit 2) rather than

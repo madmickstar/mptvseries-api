@@ -31,6 +31,11 @@ UPDATE_WINDOWS: dict[str, int] = {
 ALL_SINCE_FLOOR = 315_532_800  # 1980-01-01
 
 
+# Picked up by `serve` when no certificate is configured. Relative to the working directory, like `.env`.
+DEFAULT_CERTFILE = Path("certs/cert.pem")
+DEFAULT_KEYFILE = Path("certs/key.pem")
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=".env",

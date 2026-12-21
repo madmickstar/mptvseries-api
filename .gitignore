@@ -57,6 +57,8 @@ logs/
 HANDOFF.md
 
 # TLS material
+certs/*
+!certs/README.md
 *.pem
 *.key
 *.crt

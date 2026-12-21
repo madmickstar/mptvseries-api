@@ -57,6 +57,61 @@ Test a fanart.tv key with `python -m mptvseries_api.fanart <tvdb_series_id>`. To
 
 ---
 
+## Windows
+
+Needs [Python 3.10 or newer](https://www.python.org/downloads/).
+
+1. Double-click `install.bat`. It creates `.venv`, installs the app and creates `.env`.
+2. Edit `.env` and set your provider and API key.
+3. Put `cert.pem` and `key.pem` in `certs\` (see "Making a certificate").
+4. Double-click `start.bat`.
+
+Run `install.bat` again after updating. Allow inbound TCP 8443 in Windows Firewall if MediaPortal is on
+another machine.
+
+### Start automatically with Task Scheduler
+
+Create a task (not a "basic task") with:
+
+- **General:** "Run whether user is logged on or not", using an account that can write to the app folder.
+- **Triggers:** At startup.
+- **Actions:** Start a program. Program: the full path to `start.bat`. Arguments: `/scheduled`.
+- **Settings:** untick "Stop the task if it runs longer than", which otherwise ends the proxy after 3 days.
+  Optionally set it to restart on failure.
+- **Conditions:** on a laptop, untick "Start the task only if the computer is on AC power".
+
+Logs are in `logs\mptvseries_api.log`. If it never gets that far, look in `logs\startup-error.log`.
+
+## Run as a Linux service
+
+```bash
+sudo git clone https://github.com/madmickstar/mptvseries-api.git /opt/mptvseries-api
+cd /opt/mptvseries-api
+sudo python3 -m venv .venv                  # Debian/Ubuntu: apt install python3-venv first
+sudo .venv/bin/pip install -e .
+sudo cp .env.example .env                   # then edit it
+# put cert.pem and key.pem in ./certs
+sudo useradd --system --home-dir /opt/mptvseries-api --shell /usr/sbin/nologin mptvseries
+sudo chown -R mptvseries:mptvseries /opt/mptvseries-api
+sudo chmod 600 .env certs/key.pem
+sudo cp mptvseries-api.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now mptvseries-api
+systemctl status mptvseries-api             # logs: journalctl -u mptvseries-api -f
+```
+
+## Making a certificate
+
+For a self-signed certificate, replace `tvdb.local` with the name MediaPortal will use:
+
+```bash
+openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -keyout certs/key.pem -out certs/cert.pem \
+  -subj "/CN=tvdb.local" -addext "subjectAltName=DNS:tvdb.local"
+```
+
+On Windows, `openssl` comes with Git for Windows (run it from Git Bash). Then import `cert.pem` into
+"Trusted Root Certification Authorities" (Local Computer) on the MediaPortal machine.
+
 ## Quick start
 
 ```bash
@@ -68,7 +123,7 @@ cp .env.example .env          # choose a provider and add its key
 mptvseries-api check          # tvdb provider only: validates config and proves the key works
 
 # TLS is effectively mandatory, see "TLS" below
-mptvseries-api serve --ssl-cert cert.pem --ssl-key key.pem --port 8443
+mptvseries-api serve          # uses certs/cert.pem and certs/key.pem if present
 
 curl -k https://localhost:8443/healthz
 ```
@@ -205,7 +260,7 @@ Ignored under `tmdb`.
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `HOST`, `PORT` | `0.0.0.0`, `8443` | bind address |
-| `SSL_CERTFILE`, `SSL_KEYFILE` | – | TLS certificate and key |
+| `SSL_CERTFILE`, `SSL_KEYFILE` | `certs/cert.pem`, `certs/key.pem` if both exist | TLS certificate and key |
 | `PUBLIC_BASE_URL` | derived | what `mirrors.xml` advertises; must be `https://` for MP-TVSeries |
 | `CACHE_DIR` | `.cache/mptvseries_api` | disk cache and TMDb id map |
 | `LOG_LEVEL` | `INFO` | `CRITICAL`/`ERROR`/`WARNING`/`INFO`/`DEBUG`; anything else is a startup error |
@@ -410,7 +465,7 @@ src/mptvseries_api/
 
 ## Versions and releases
 
-**Current release: `0.3.0`.** The number lives in exactly one place, `src/mptvseries_api/__init__.py`
+**Current release: `0.4.0`.** The number lives in exactly one place, `src/mptvseries_api/__init__.py`
 (`__version__`), and everything else about a release is derived from it — which is why bumping it is a one-line
 change here rather than a hunt through files that quoted the old number:
 
@@ -429,7 +484,7 @@ current state must be updated with a bump; lines recording what an earlier build
   field all read `__version__`. A running proxy tells you which release it is:
 
   ```bash
-  mptvseries-api --version          # mptvseries_api 0.3.0
+  mptvseries-api --version          # mptvseries_api 0.4.0
   curl -sk https://localhost:8443/debug/openapi.json | python3 -c "import sys,json;print(json.load(sys.stdin)['info']['version'])"
   ```
 
@@ -457,10 +512,10 @@ To release:
 ```bash
 python3 tools/check_version.py                       # green before you touch anything
 # set __version__ in src/mptvseries_api/__init__.py, add a matching CHANGELOG.md section
-git commit -am "Release v0.3.0"
+git commit -am "Release v0.4.0"
 python3 tools/check_version.py --require-tag         # tells you the tag is missing
-git tag -a v0.3.0 -m "mptvseries-api v0.3.0"
-git push origin master && git push origin v0.3.0     # tags do not travel with a normal branch push
+git tag -a v0.4.0 -m "mptvseries-api v0.4.0"
+git push origin master && git push origin v0.4.0     # tags do not travel with a normal branch push
 ```
 
 ## Naming

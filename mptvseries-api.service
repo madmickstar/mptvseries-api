@@ -1,0 +1,25 @@
+# systemd unit for mptvseries-api. Assumes the app is in /opt/mptvseries-api with its virtualenv in .venv
+# and runs as the user "mptvseries". See README "Run as a Linux service".
+[Unit]
+Description=mptvseries-api metadata proxy for MP-TVSeries
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=mptvseries
+Group=mptvseries
+# .env, certs/, logs/ and .cache/ are all relative to this folder.
+WorkingDirectory=/opt/mptvseries-api
+ExecStart=/opt/mptvseries-api/.venv/bin/mptvseries-api serve
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,4 @@
+# cmd.exe needs CRLF; systemd and sh need LF.
+*.bat text eol=crlf
+*.sh text eol=lf
+*.service text eol=lf

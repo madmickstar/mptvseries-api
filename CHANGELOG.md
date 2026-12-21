@@ -19,6 +19,13 @@ README §Development and read what they print (trap 84: a number written into pr
   `check_version.py --require-tag` → `git tag -a vX.Y.Z` → rebuild artifacts from the tagged tree → push branch AND
   tags (`git push origin master && git push origin --tags`; a branch push publishes no tags, trap 37).
 
+## [0.4.0] - 2026-12-22
+
+- **Added** `install.bat` and `start.bat` for Windows. `start.bat /scheduled` is for Task Scheduler.
+- **Added** `mptvseries-api.service`, a systemd unit for running on Linux.
+- **Changed:** `serve` now uses `certs/cert.pem` and `certs/key.pem` when both exist and no certificate is
+  configured. An install with those files that relied on plain HTTP will now serve HTTPS.
+
 ## [0.3.0] - 2026-12-22
 
 - **Renamed** from `thetvdb_apiv1` to `mptvseries-api` (package `mptvseries_api`, command `mptvseries-api`,
