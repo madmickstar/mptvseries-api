@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+build/
+dist/
+sdist/
+wheels/
+*.egg-info/
+.eggs/
+.installed.cfg
+*.egg
+
+# Virtualenvs
+.venv/
+venv/
+env/
+ENV/
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+
+# The project directory holds three siblings of this repository root that are NOT part of the source tree:
+#   ../dist  release artifacts      ../tmp  local diagnostics/probes      ../tls  cert/key material
+# They sit outside the repository, so git cannot see them at all - these rules are a safety net for NESTED
+# copies, which are easy to create by accident: `python -m build` writes ./dist relative to the tree you stand
+# in (trap 102), and a probe or a key dropped here would otherwise look like new repository work.
+# `dist/` is listed once already, under "Python" above - it covers a nested build/dist here.
+tmp/
+tls/
+
+# Local config + runtime state (never commit credentials). `.env`, `.cache/` and the log file are resolved
+# relative to the working directory, so they appear here when the server is started from inside the repository
+# (trap 103) - which is where it must be started.
+.env
+.env.*
+!.env.example
+.cache/
+*.log
+# Rotating log backups: `*.log` above does NOT match `mptvseries_api.log.1`, so without these lines
+# rollover files show up in `git status` as untracked "new work" every time logs rotate.
+logs/
+*.log.[0-9]*
+
+# Local journals are not repository content. HANDOFF.md was stripped from all git history with
+# `git filter-repo --invert-paths` on 2026-10-24 and the local file itself was deleted on 2026-10-28;
+# development gotchas live in CHANGELOG.md's trap list instead. The entry stays so a recreated
+# journal cannot be committed by accident.
+HANDOFF.md
+
+# TLS material
+*.pem
+*.key
+*.crt
+*.p12
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

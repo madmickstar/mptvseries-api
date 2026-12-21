@@ -1,0 +1,10 @@
+{
+  "status": "success",
+  "data": [
+    { "entityType": "series", "recordType": "series", "recordId": 7880, "timeStamp": 1710000100, "methodInt": 2, "method": "update" },
+    { "entityType": "series", "recordType": "series", "recordId": 7880, "timeStamp": 1710000500, "methodInt": 2, "method": "update" },
+    { "entityType": "series", "recordType": "series", "recordId": 1383, "timeStamp": 1710000200, "methodInt": 1, "method": "create" },
+    { "entityType": "series", "recordType": "series", "recordId": 9999, "timeStamp": 1710000300, "methodInt": 3, "method": "delete", "mergeToEntityType": "series", "mergeToId": 1383 }
+  ],
+  "links": { "self": "", "prev": "", "next": "", "page_size": 4, "total_items": 4 }
+}

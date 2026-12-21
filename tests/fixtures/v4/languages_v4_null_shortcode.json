@@ -1,0 +1,32 @@
+{
+  "status": "success",
+  "_comment": [
+    "MEASURED upstream payload, captured 2026-10-27 from a REAL authenticated v4 GET /languages on the owner's",
+    "Windows box. Not spec-shaped, not synthetic: 185 records, every one keyed {id, name, nativeName, shortCode},",
+    "with `shortCode` PRESENT on all 185 and NULL on all 185. `abbreviation` and `code` are absent entirely.",
+    "",
+    "The defect this makes testable: the pre-fix filter reported those records as 'no accepted code field', so",
+    "the response header read `no_code_field=185 ... payload_fields=[shortCode:185]` -- 'the field is not there'",
+    "and 'the field is on every record' in one line. A diagnostic that contradicts itself sends the reader to",
+    "widen LANGUAGE_CODE_KEYS when the names are already recognised and simply hold nothing (trap 100).",
+    "",
+    "The SHAPE above was measured (keys, and null-where-a-string-is-expected); these six records are illustrative",
+    "of that shape rather than a verbatim excerpt of the captured table. Chosen so each reaches a different rule:",
+    "  id 2   'en' English          -> the row the plugin's picker needs (GetLanguages.cs:59 reads <abbreviation>)",
+    "  id 8   'fr' French          -> second real language, proves more than one row is affected",
+    "  id 10  'de' German          -> third",
+    "  id 21  'es' Spanish         -> fourth",
+    "  id 143 'zh' Chinese         -> a non-latin name, so the `name` path is exercised too",
+    "  id 185 'pt' Portuguese      -> last record of the measured table",
+    "",
+    "The point is not which languages: it is that every value is JSON null while the KEY is present."
+  ],
+  "data": [
+    { "id": 2, "name": "English", "nativeName": "English", "shortCode": null },
+    { "id": 8, "name": "French", "nativeName": "français (France)", "shortCode": null },
+    { "id": 10, "name": "German", "nativeName": "Deutsch", "shortCode": null },
+    { "id": 21, "name": "Spanish", "nativeName": "español (España)", "shortCode": null },
+    { "id": 143, "name": "Chinese", "nativeName": "中文 (Mandarin (China))", "shortCode": null },
+    { "id": 185, "name": "Portuguese", "nativeName": "português (Portugal)", "shortCode": null }
+  ]
+}

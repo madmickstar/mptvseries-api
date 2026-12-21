@@ -1,0 +1,272 @@
+{
+  "status": "success",
+  "data": {
+    "id": 7880,
+    "name": "Breaking Bad",
+    "slug": "breaking-bad",
+    "overview": "A high school chemistry teacher diagnosed with inoperable lung cancer turns to manufacturing methamphetamine.",
+    "firstAired": "2008-01-20T00:00:00.000Z",
+    "lastAired": "2013-09-29T00:00:00.000Z",
+    "nextAired": "",
+    "lastUpdated": 1712000000,
+    "year": "2008",
+    "averageRuntime": 47,
+    "status": {
+      "id": 2,
+      "name": "Ended"
+    },
+    "airsDays": {
+      "monday": false,
+      "tuesday": false,
+      "wednesday": false,
+      "thursday": false,
+      "friday": false,
+      "saturday": false,
+      "sunday": true
+    },
+    "airsTime": "9:00 PM",
+    "country": "us",
+    "originalCountry": "us",
+    "originalLanguage": "eng",
+    "originalNetwork": {
+      "id": 255,
+      "name": "AMC"
+    },
+    "latestNetwork": {
+      "id": 255,
+      "name": "AMC"
+    },
+    "defaultSeasonType": 1,
+    "isOrderRandomized": false,
+    "score": 8.9,
+    "genres": [
+      {
+        "id": 1,
+        "name": "Drama",
+        "slug": "drama"
+      },
+      {
+        "id": 3,
+        "name": "Crime",
+        "slug": "crime"
+      },
+      {
+        "id": 6,
+        "name": "Thriller",
+        "slug": "thriller"
+      }
+    ],
+    "aliases": [
+      {
+        "language": "eng",
+        "name": "Breaking Bad: The Complete Series"
+      },
+      {
+        "language": "deu",
+        "name": "Breaking Bad – Full Service"
+      }
+    ],
+    "remoteIds": [
+      {
+        "id": "tt0903747",
+        "type": 1,
+        "sourceName": "imdb"
+      },
+      {
+        "id": "allv002845",
+        "type": 2,
+        "sourceName": "zap2it"
+      },
+      {
+        "id": "1387",
+        "type": 3,
+        "sourceName": "trakt"
+      }
+    ],
+    "contentRatings": [
+      {
+        "id": 20,
+        "name": "TV-14",
+        "value": "TV-14"
+      }
+    ],
+    "seasons": [
+      {
+        "id": 30439,
+        "number": 1,
+        "name": "Season 1",
+        "imageType": 3
+      },
+      {
+        "id": 30440,
+        "number": 2,
+        "name": "Season 2",
+        "imageType": 3
+      },
+      {
+        "id": 30441,
+        "number": 3,
+        "name": "Season 3",
+        "imageType": 3
+      }
+    ],
+    "seasonTypes": [
+      {
+        "id": 1,
+        "type": 1,
+        "name": "Official",
+        "alternateName": "Series"
+      }
+    ],
+    "characters": [
+      {
+        "id": 15841,
+        "peopleId": 22163,
+        "personName": "Bryan Cranston",
+        "name": "Walter White",
+        "type": 1,
+        "seriesId": 7880,
+        "sort": 1,
+        "isFeatured": true,
+        "image": "https://artworks.thetvdb.com/banners/v4/people/22163/01.jpg",
+        "personImgURL": "https://artworks.thetvdb.com/banners/v4/people/22163/01.jpeg"
+      },
+      {
+        "id": 15842,
+        "peopleId": 42283,
+        "name": "Jesse Pinkman",
+        "type": 1,
+        "seriesId": 7880,
+        "sort": 2,
+        "isFeatured": true,
+        "image": "https://artworks.thetvdb.com/banners/v4/people/42283/01.jpeg"
+      }
+    ],
+    "companies": [
+      {
+        "id": 512,
+        "name": "Sony Pictures Television",
+        "companyType": "Production Company"
+      }
+    ],
+    "artworks": [
+      {
+        "id": 100001,
+        "image": "https://artworks.thetvdb.com/banners/v4/series/7880/backgrounds/60a2cc9f346c4.jpg",
+        "thumbnail": "https://artworks.thetvdb.com/banners/_cache/v4/series/7880/backgrounds/60a2cc9f346c4.jpg",
+        "type": 3,
+        "language": "eng",
+        "seriesId": 7880,
+        "seasonId": null,
+        "episodeId": null,
+        "width": 1920,
+        "height": 1080,
+        "includesText": false
+      },
+      {
+        "id": 100002,
+        "image": "https://artworks.thetvdb.com/banners/v4/series/7880/banners/60a2cc9f346c4.jpg",
+        "thumbnail": "https://artworks.thetvdb.com/banners/_cache/v4/series/7880/banners/60a2cc9f346c4.jpg",
+        "type": 1,
+        "language": "eng",
+        "seriesId": 7880,
+        "seasonId": null,
+        "episodeId": null,
+        "width": 758,
+        "height": 140,
+        "includesText": false
+      },
+      {
+        "id": 100003,
+        "image": "https://artworks.thetvdb.com/banners/v4/series/7880/posters/623d5e3f1c9a2.jpg",
+        "thumbnail": "https://artworks.thetvdb.com/banners/_cache/v4/series/7880/posters/623d5e3f1c9a2.jpg",
+        "type": 2,
+        "language": "eng",
+        "seriesId": 7880,
+        "seasonId": null,
+        "episodeId": null,
+        "width": 680,
+        "height": 1000,
+        "includesText": false
+      },
+      {
+        "id": 100004,
+        "image": "https://artworks.thetvdb.com/banners/v4/series/7880/posters/623d5e3f1c9b3.jpg",
+        "thumbnail": "https://artworks.thetvdb.com/banners/_cache/v4/series/7880/posters/623d5e3f1c9b3.jpg",
+        "type": 7,
+        "language": "eng",
+        "seriesId": 7880,
+        "seasonId": 30439,
+        "episodeId": null,
+        "width": 680,
+        "height": 1000,
+        "includesText": false
+      },
+      {
+        "id": 100005,
+        "image": "https://artworks.thetvdb.com/banners/v4/series/7880/posters/623d5e3f1c9b4.jpg",
+        "thumbnail": "https://artworks.thetvdb.com/banners/_cache/v4/series/7880/posters/623d5e3f1c9b4.jpg",
+        "type": 7,
+        "language": "eng",
+        "seriesId": 7880,
+        "seasonId": 30440,
+        "episodeId": null,
+        "width": 680,
+        "height": 1000,
+        "includesText": false
+      },
+      {
+        "id": 100006,
+        "image": "https://artworks.thetvdb.com/banners/v4/series/7880/banners/60a2cc9f346c6.jpg",
+        "thumbnail": "https://artworks.thetvdb.com/banners/_cache/v4/series/7880/banners/60a2cc9f346c6.jpg",
+        "type": 6,
+        "language": "eng",
+        "seriesId": 7880,
+        "seasonId": 30441,
+        "episodeId": null,
+        "width": 758,
+        "height": 140,
+        "includesText": false
+      },
+      {
+        "id": 100007,
+        "image": "https://artworks.thetvdb.com/banners/v4/series/7880/icons/60a2cc9f346c7.jpg",
+        "thumbnail": "https://artworks.thetvdb.com/banners/_cache/v4/series/7880/icons/60a2cc9f346c7.jpg",
+        "type": 5,
+        "language": "eng",
+        "seriesId": 7880,
+        "seasonId": null,
+        "episodeId": null,
+        "width": 1024,
+        "height": 1024,
+        "includesText": false
+      },
+      {
+        "id": 100008,
+        "image": "https://artworks.thetvdb.com/banners/v4/series/7880/clearart/60a2cc9f346c8.jpg",
+        "thumbnail": "https://artworks.thetvdb.com/banners/_cache/v4/series/7880/clearart/60a2cc9f346c8.jpg",
+        "type": 22,
+        "language": "eng",
+        "seriesId": 7880,
+        "seasonId": null,
+        "episodeId": null,
+        "width": 1000,
+        "height": 562,
+        "includesText": false
+      },
+      {
+        "id": 100009,
+        "image": "https://artworks.thetvdb.com/banners/v4/series/7880/clearlogo/60a2cc9f346c9.jpg",
+        "thumbnail": "https://artworks.thetvdb.com/banners/_cache/v4/series/7880/clearlogo/60a2cc9f346c9.jpg",
+        "type": 23,
+        "language": "eng",
+        "seriesId": 7880,
+        "seasonId": null,
+        "episodeId": null,
+        "width": 800,
+        "height": 310,
+        "includesText": false
+      }
+    ]
+  }
+}

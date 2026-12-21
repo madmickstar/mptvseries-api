@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "data": {
+    "id": 42283,
+    "name": "Aaron Paul",
+    "birthday": "1979-08-27",
+    "deathday": null,
+    "gender": 1,
+    "homepage": null,
+    "biography": "American actor.",
+    "imdb": "nm1332595",
+    "wikipedia": "Aaron Paul",
+    "tmdb": 1079804,
+    "nameInOriginalLanguage": "Aaron Paul"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "data": {
+    "id": 22163,
+    "name": "Bryan Cranston",
+    "birthday": "1957-03-07",
+    "deathday": null,
+    "gender": 1,
+    "homepage": "https://en.wikipedia.org/wiki/Bryan_Cranston",
+    "biography": "American actor, director and producer.",
+    "imdb": "nm0186505",
+    "wikipedia": "Bryan Cranston",
+    "tmdb": 34,
+    "nameInOriginalLanguage": "Bryan Cranston"
+  }
+}

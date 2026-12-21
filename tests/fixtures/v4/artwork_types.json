@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "data": [
+    { "id": 1, "name": "Banner" },
+    { "id": 2, "name": "Poster" },
+    { "id": 3, "name": "Background" },
+    { "id": 5, "name": "Icon" },
+    { "id": 6, "name": "Banner" },
+    { "id": 7, "name": "Poster" },
+    { "id": 22, "name": "ClearArt" },
+    { "id": 23, "name": "ClearLogo" }
+  ]
+}

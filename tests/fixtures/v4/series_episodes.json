@@ -1,0 +1,96 @@
+{
+  "status": "success",
+  "data": {
+    "series": {
+      "id": 7880,
+      "name": "Breaking Bad",
+      "slug": "breaking-bad"
+    },
+    "episodes": [
+      {
+        "id": 138452,
+        "seriesId": 7880,
+        "seasonNumber": 1,
+        "number": 1,
+        "name": "Boxer",
+        "overview": "Walt and Jesse decide to up their product standards after a batch is contaminated.",
+        "aired": "2008-01-20T00:00:00.000Z",
+        "runtime": 58,
+        "absoluteNumber": 1,
+        "image": "https://artworks.thetvdb.com/banners/v4/episodes/138452/images/65c9f3a1c1.jpg",
+        "imageType": 7,
+        "seasonName": "Season 1",
+        "lastUpdated": 1700000000,
+        "year": "2008",
+        "isMovie": false,
+        "finaleType": null,
+        "airsBeforeSeason": null,
+        "airsBeforeEpisode": null,
+        "airsAfterSeason": null
+      },
+      {
+        "id": 138453,
+        "seriesId": 7880,
+        "seasonNumber": 1,
+        "number": 2,
+        "name": "...And the Boats Come",
+        "overview": "Walt's plan to sell Jesse's meth backfires.",
+        "aired": "2008-01-27",
+        "runtime": 48,
+        "absoluteNumber": 2,
+        "image": "",
+        "lastUpdated": 1700000001,
+        "year": "2008"
+      },
+      {
+        "id": 138459,
+        "seriesId": 7880,
+        "seasonNumber": 0,
+        "number": 1,
+        "name": "Breaking Bad: The Beginning",
+        "overview": "Deleted scenes.",
+        "aired": "",
+        "runtime": null,
+        "seasonName": "Specials",
+        "lastUpdated": 1700000009
+      },
+      {
+        "id": 138470,
+        "seriesId": 7880,
+        "seasonNumber": 2,
+        "number": 1,
+        "name": "The Seven Thirty-Seven",
+        "overview": "",
+        "aired": "2009-03-08",
+        "runtime": 47,
+        "absoluteNumber": 8,
+        "image": "",
+        "lastUpdated": 1700000051,
+        "year": "2009",
+        "seasonName": "Season 2"
+      },
+      {
+        "id": 138485,
+        "seriesId": 7880,
+        "seasonNumber": 3,
+        "number": 1,
+        "name": "One Minute",
+        "overview": "",
+        "aired": "2010-03-14",
+        "runtime": 47,
+        "absoluteNumber": 20,
+        "image": "",
+        "lastUpdated": 1700000066,
+        "year": "2010",
+        "seasonName": "Season 3"
+      }
+    ]
+  },
+  "links": {
+    "self": "",
+    "prev": "",
+    "next": "",
+    "page_size": 0,
+    "total_items": 5
+  }
+}

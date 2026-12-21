@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "data": {
+    "id": 7880,
+    "language": "deu",
+    "name": "Breaking Bad \u2013 Full Service",
+    "overview": "Ein Chemielehrer steigt ins Drogengesch\u00e4ft ein.",
+    "tagline": "",
+    "aliases": [ { "language": "deu", "name": "Full Service" } ],
+    "isAlias": false,
+    "isPrimary": true
+  }
+}

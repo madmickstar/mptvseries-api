@@ -1,0 +1,156 @@
+{
+  "_comment": "Evidence for the 'byte-identical' claim in upstream-csharp.md. Produced by tools/attest_vendored_blobs.py from this repository's git history BEFORE the \u00a73b history rewrite, because the rewrite erases the commits verify_provenance.py would otherwise read. Blob SHA-1s are content-addressed and therefore survive rewriting; commit SHAs do not. created_against_head names a pre-rewrite commit that no longer exists in this repository -- that is expected, not corruption. After the rewrite each row's hashes can only be re-checked against upstream at the pin; our side is recorded, not re-derived. See CHANGELOG [0.1.4].",
+  "pinned_upstream_commit": "3964667b2072b037de7fc40bdb6034d500263f25",
+  "created_against_head": "06059e712b4f6d10609b6c1f7c61ffd7e96f1783",
+  "created_from_evidence": "git history",
+  "last_reverified_at_utc": "2026-10-19T06:42:06+00:00",
+  "last_reverified_against_head": "b3a29cfa5542a9f414c58a236dfae904440b7880",
+  "last_reverified_from_evidence": "prior attestation",
+  "vendored_files": 13,
+  "all_hashes_match": true,
+  "rows": [
+    {
+      "file": "APIKey.Designer.cs",
+      "path_at_pinned_commit": "Online Parsing Classes/APIKey.Designer.cs",
+      "our_blob_sha1": "ad123b5e2d3b17677dc89ccc46154ea76def467b",
+      "upstream_blob_sha1": "ad123b5e2d3b17677dc89ccc46154ea76def467b",
+      "bytes": 3105,
+      "lines": 72,
+      "match": true,
+      "attested_from_commit": "b7e573fb433422786a8699e888f404728cced4a8",
+      "evidence": "prior attestation"
+    },
+    {
+      "file": "GetActors.cs",
+      "path_at_pinned_commit": "Online Parsing Classes/GetActors.cs",
+      "our_blob_sha1": "ca834fd217c911f1a99853a7b57a25db86751db3",
+      "upstream_blob_sha1": "ca834fd217c911f1a99853a7b57a25db86751db3",
+      "bytes": 1230,
+      "lines": 47,
+      "match": true,
+      "attested_from_commit": "b7e573fb433422786a8699e888f404728cced4a8",
+      "evidence": "prior attestation"
+    },
+    {
+      "file": "GetBanner.cs",
+      "path_at_pinned_commit": "Online Parsing Classes/GetBanner.cs",
+      "our_blob_sha1": "18173fc50c9cfd56e75787ad8ab722343d324f78",
+      "upstream_blob_sha1": "18173fc50c9cfd56e75787ad8ab722343d324f78",
+      "bytes": 24863,
+      "lines": 581,
+      "match": true,
+      "attested_from_commit": "b7e573fb433422786a8699e888f404728cced4a8",
+      "evidence": "prior attestation"
+    },
+    {
+      "file": "GetEpisodes.cs",
+      "path_at_pinned_commit": "Online Parsing Classes/GetEpisodes.cs",
+      "our_blob_sha1": "86d70a8fa836bc860a6ea9addbfb3b5e15f27ce1",
+      "upstream_blob_sha1": "86d70a8fa836bc860a6ea9addbfb3b5e15f27ce1",
+      "bytes": 2799,
+      "lines": 73,
+      "match": true,
+      "attested_from_commit": "b7e573fb433422786a8699e888f404728cced4a8",
+      "evidence": "prior attestation"
+    },
+    {
+      "file": "GetLanguages.cs",
+      "path_at_pinned_commit": "Online Parsing Classes/GetLanguages.cs",
+      "our_blob_sha1": "bb63bd73e84a92f775b6000338447f1492d5fef9",
+      "upstream_blob_sha1": "bb63bd73e84a92f775b6000338447f1492d5fef9",
+      "bytes": 3103,
+      "lines": 78,
+      "match": true,
+      "attested_from_commit": "b7e573fb433422786a8699e888f404728cced4a8",
+      "evidence": "prior attestation"
+    },
+    {
+      "file": "GetSeries.cs",
+      "path_at_pinned_commit": "Online Parsing Classes/GetSeries.cs",
+      "our_blob_sha1": "e4c7713c2c7e1c7b366610c17913e3c1d08a774a",
+      "upstream_blob_sha1": "e4c7713c2c7e1c7b366610c17913e3c1d08a774a",
+      "bytes": 7840,
+      "lines": 157,
+      "match": true,
+      "attested_from_commit": "b7e573fb433422786a8699e888f404728cced4a8",
+      "evidence": "prior attestation"
+    },
+    {
+      "file": "GetUpdates.cs",
+      "path_at_pinned_commit": "Online Parsing Classes/GetUpdates.cs",
+      "our_blob_sha1": "2f84bdd22f843e2521963d0e2ad60a03fa11fb86",
+      "upstream_blob_sha1": "2f84bdd22f843e2521963d0e2ad60a03fa11fb86",
+      "bytes": 9499,
+      "lines": 202,
+      "match": true,
+      "attested_from_commit": "b7e573fb433422786a8699e888f404728cced4a8",
+      "evidence": "prior attestation"
+    },
+    {
+      "file": "GetUserFavourites.cs",
+      "path_at_pinned_commit": "Online Parsing Classes/GetUserFavourites.cs",
+      "our_blob_sha1": "459acf32f04a0c10006b75cbe5cb30b46aa5733b",
+      "upstream_blob_sha1": "459acf32f04a0c10006b75cbe5cb30b46aa5733b",
+      "bytes": 2367,
+      "lines": 74,
+      "match": true,
+      "attested_from_commit": "b7e573fb433422786a8699e888f404728cced4a8",
+      "evidence": "prior attestation"
+    },
+    {
+      "file": "GetUserRatings.cs",
+      "path_at_pinned_commit": "Online Parsing Classes/GetUserRatings.cs",
+      "our_blob_sha1": "48ec39f41ee53b5095f187823930c8d90037c90e",
+      "upstream_blob_sha1": "48ec39f41ee53b5095f187823930c8d90037c90e",
+      "bytes": 6356,
+      "lines": 176,
+      "match": true,
+      "attested_from_commit": "b7e573fb433422786a8699e888f404728cced4a8",
+      "evidence": "prior attestation"
+    },
+    {
+      "file": "OnlineAPI.cs",
+      "path_at_pinned_commit": "Online Parsing Classes/OnlineAPI.cs",
+      "our_blob_sha1": "74feb8c4d5258e70ee154bb187339ab150a5fa67",
+      "upstream_blob_sha1": "74feb8c4d5258e70ee154bb187339ab150a5fa67",
+      "bytes": 26009,
+      "lines": 600,
+      "match": true,
+      "attested_from_commit": "b7e573fb433422786a8699e888f404728cced4a8",
+      "evidence": "prior attestation"
+    },
+    {
+      "file": "OnlineParse.cs",
+      "path_at_pinned_commit": "Online Parsing Classes/OnlineParse.cs",
+      "our_blob_sha1": "c57c84fe86ec7b8b7f653e42ea75219a9931a298",
+      "upstream_blob_sha1": "c57c84fe86ec7b8b7f653e42ea75219a9931a298",
+      "bytes": 177598,
+      "lines": 3301,
+      "match": true,
+      "attested_from_commit": "b7e573fb433422786a8699e888f404728cced4a8",
+      "evidence": "prior attestation"
+    },
+    {
+      "file": "UpdateSeries.cs",
+      "path_at_pinned_commit": "Online Parsing Classes/UpdateSeries.cs",
+      "our_blob_sha1": "baa46f8f36d5c61fbfdc614eff573ef59f0293ce",
+      "upstream_blob_sha1": "baa46f8f36d5c61fbfdc614eff573ef59f0293ce",
+      "bytes": 7455,
+      "lines": 174,
+      "match": true,
+      "attested_from_commit": "b7e573fb433422786a8699e888f404728cced4a8",
+      "evidence": "prior attestation"
+    },
+    {
+      "file": "UserInputResult.cs",
+      "path_at_pinned_commit": "Online Parsing Classes/UserInputResult.cs",
+      "our_blob_sha1": "c20e23b73ad6934a3a12a7a139c90ec624efd629",
+      "upstream_blob_sha1": "c20e23b73ad6934a3a12a7a139c90ec624efd629",
+      "bytes": 1171,
+      "lines": 38,
+      "match": true,
+      "attested_from_commit": "b7e573fb433422786a8699e888f404728cced4a8",
+      "evidence": "prior attestation"
+    }
+  ]
+}

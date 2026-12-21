@@ -1,0 +1,8 @@
+{
+  "status": "success",
+  "data": [
+    { "entityType": "episodes", "recordType": "episodes", "recordId": 138459, "seriesId": 7880, "timeStamp": 1710000900, "methodInt": 2, "method": "update" },
+    { "entityType": "episodes", "recordType": "episodes", "recordId": 555001, "seriesId": 1383, "timeStamp": 1710000950, "methodInt": 1, "method": "create" }
+  ],
+  "links": { "self": "", "prev": "/updates?since=1710000000&type=episodes&page=0", "next": "", "page_size": 2, "total_items": 6 }
+}

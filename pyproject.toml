@@ -1,0 +1,134 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mptvseries-api"
+# Version is NOT declared here on purpose. `src/mptvseries_api/__init__.py::__version__` is the single source
+# of truth and hatchling reads that one line, so the built manifest and the importable attribute can never
+# disagree. A static `version = "…"` here would be a second copy of the same fact (trap 29's family:
+# two snapshots read as one). `tools/check_version.py` enforces the whole chain at build time.
+dynamic = ["version"]
+description = "Proxy that answers MP-TVSeries in the legacy TheTVDB v1 XML format, using TheTVDB v4 or TMDb (+ fanart.tv banners)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = [
+    "thetvdb",
+    "tmdb",
+    "fanart.tv",
+    "mediaportal",
+    "mp-tvseries",
+    "proxy",
+    "legacy-api",
+    "xml",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: FastAPI",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Other/Nonlisted Topic",
+]
+dependencies = [
+    "fastapi>=0.110",
+    "httpx>=0.27",
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.23",
+    "respx>=0.21",
+    "ruff>=0.4",
+    "mypy>=1.9",
+    "types-pyyaml",
+]
+
+[project.scripts]
+mptvseries-api = "mptvseries_api.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/madmickstar/mptvseries-api"
+Issues = "https://github.com/madmickstar/mptvseries-api/issues"
+
+[tool.hatch.version]
+# The one place the number lives. Hatchling resolves it by static analysis (no import, no execution).
+path = "src/mptvseries_api/__init__.py"
+pattern = '^__version__ = "(?P<version>[^"]+)"$'
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mptvseries_api"]
+
+# CHANGELOG.md ships with the source so a person reading an sdist can tell which release they have.
+#
+# `tools` is here because `tests` is: tests/test_version.py does `sys.path.insert(0, REPO/"tools")`
+# and imports check_version. Shipping the suite without the module it imports means the sdist contains
+# a test suite that cannot be collected -- `pytest` aborts at collection with ModuleNotFoundError,
+# which reads as "this release is broken" rather than "this artifact omitted a file." It was not caught
+# before because §9's extraction checks were run against the src.zip (a full `git archive` of master,
+# tools/ included) and never against the sdist itself.
+[tool.hatch.build.targets.sdist]
+# `docs/reference/` is listed file by file rather than as a directory, because its three files are not the
+# same kind of thing:
+#   * upstream-csharp.md and vendored-blob-attestation.json are authored BY this repository (MIT-safe), and
+#     four tools plus every provenance claim read them. Shipping them costs nothing and makes the shipped
+#     tools able to answer "cannot check" instead of crashing.
+#   * v4-swagger.yml is TheTVDB's own spec, which reports no licence and asserts a commercial access model
+#     (§7 open question #7, resolved: citations + permalinks). It has never shipped in any sdist or wheel, and
+#     since that decision it is committed nowhere at all. The exclude stays anyway: with nothing committed there
+#     is no file to catch a re-add, so the build configuration is the only place this posture is still written
+#     down, and tests/test_packaging.py asserts both halves of it.
+# `tools` is here because `tests` is: tests/test_version.py does `sys.path.insert(0, REPO/"tools")`
+# and imports check_version. Shipping the suite without the module it imports means the sdist contains
+# a test suite that cannot be collected -- `pytest` aborts at collection with ModuleNotFoundError,
+# which reads as "this release is broken" rather than "this artifact omitted a file." It was not caught
+# before because §9's extraction checks were run against the src.zip (a full `git archive` of master,
+# tools/ included) and never against the sdist itself.
+include = [
+    "src",
+    "tests",
+    "tools",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "docs/route-map.md",
+    "docs/reference/upstream-csharp.md",
+    "docs/reference/vendored-blob-attestation.json",
+]
+# Belt and braces: an `include` that names two siblings makes it obvious the third was left out on purpose,
+# but a future edit to `include` could pull the whole directory in by accident. This line makes the omission
+# an assertion instead of an absence, and tests/test_packaging.py asserts both halves -- that the exclude is
+# present, and that no include entry can reach the file despite it.
+exclude = ["docs/reference/v4-swagger.yml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-q --strict-markers"
+markers = [
+    "live: requires network and a real TVDB_API_KEY (deselected by default)",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "C4", "SIM", "RUF"]
+ignore = ["B008"]  # FastAPI's Depends() in argument defaults is idiomatic
+
+[tool.mypy]
+python_version = "3.10"
+plugins = ["pydantic.mypy"]
+strict = false
+ignore_missing_imports = true

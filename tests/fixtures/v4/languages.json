@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "data": [
+    { "id": 1, "shortCode": "eng", "name": "English", "nativeName": "English" },
+    { "id": 2, "shortCode": "spa", "name": "Spanish", "nativeName": "Español" },
+    { "id": 3, "shortCode": "fre", "name": "French", "nativeName": "Français" },
+    { "id": 4, "shortCode": "deu", "name": "German", "nativeName": "Deutsch" },
+    { "id": 5, "shortCode": "nla", "name": "Dutch", "nativeName": "Nederlands" },
+    { "id": 6, "shortCode": "dan", "name": "Danish", "nativeName": "Dansk" },
+    { "id": 7, "shortCode": "cre", "name": "Croatian", "nativeName": "Hrvatski" },
+    { "id": 8, "shortCode": "cze", "name": "Czech", "nativeName": "Čeština" },
+    { "id": 9, "shortCode": "mac", "name": "Macedonian", "nativeName": "Македонски" },
+    { "id": 10, "shortCode": "nor", "name": "Norwegian", "nativeName": "Norsk" },
+    { "id": 0, "shortCode": "eng", "name": "Bogus zero id", "nativeName": "Should be dropped" },
+    { "id": 11, "shortCode": "xxx", "name": "Unmapped", "nativeName": "Unmapped" }
+  ]
+}

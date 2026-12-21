@@ -1,0 +1,9 @@
+{
+  "status": "success",
+  "data": [
+    { "entityType": "artwork", "recordType": "artwork", "recordId": 100002, "seriesId": 7880, "timeStamp": 1710001000, "methodInt": 2, "method": "update" },
+    { "entityType": "artwork", "recordType": "artwork", "recordId": 100099, "timeStamp": 1710001100, "methodInt": 2, "method": "update" },
+    { "entityType": "artwork", "recordType": "artwork", "recordId": 100077, "timeStamp": 1710001200, "methodInt": 3, "method": "delete" }
+  ],
+  "links": { "self": "", "prev": "", "next": "", "page_size": 3, "total_items": 3 }
+}

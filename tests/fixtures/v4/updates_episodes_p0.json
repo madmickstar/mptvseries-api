@@ -1,0 +1,10 @@
+{
+  "status": "success",
+  "data": [
+    { "entityType": "episodes", "recordType": "episodes", "recordId": 138452, "seriesId": 7880, "timeStamp": 1710000600, "methodInt": 2, "method": "update" },
+    { "entityType": "episodes", "recordType": "episodes", "recordId": 138452, "seriesId": 7880, "timeStamp": 1710000650, "methodInt": 2, "method": "update" },
+    { "entityType": "episodes", "recordType": "episodes", "recordId": 138453, "seriesId": 7880, "timeStamp": 1710000700, "methodInt": 2, "method": "update" },
+    { "entityType": "episodes", "recordType": "episodes", "recordId": 424242, "seriesId": 1383, "timeStamp": 1710000800, "methodInt": 3, "method": "delete" }
+  ],
+  "links": { "self": "", "prev": "", "next": "/updates?since=1710000000&type=episodes&page=1", "page_size": 4, "total_items": 8 }
+}

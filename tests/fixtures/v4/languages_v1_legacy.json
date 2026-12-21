@@ -1,0 +1,32 @@
+{
+  "status": "success",
+  "_comment": [
+    "MEASURED upstream payload, not a synthetic stand-in, and that is the whole reason it exists.",
+    "Captured 2026-10-25 from the still-live keyless legacy language table at api.thetvdb.com/languages",
+    "(HTTP 200; full capture kept at /tmp/langs_v1.json, 183 records). Every record here carries exactly",
+    "the keys {id, abbreviation, name, englishName} -- NOT the {id, name, nativeName, shortCode} shape that",
+    "languages.json in this directory models from the pinned OpenAPI spec (v4-swagger.yml:3087-3102).",
+    "",
+    "The defect this fixture exists to make testable: publishable_language_rows() used to read the code only",
+    "from record['shortCode'] / record['code']. Against the real payload that returned 0 rows while HTTP stayed",
+    "200, so `<Languages />` was indistinguishable from upstream silence and the log line claimed '183 filtered",
+    "as unmappable/duplicate' -- false, because no code field had been found at all.",
+    "",
+    "Six records copied verbatim out of 183. Chosen so each one reaches a different rule:",
+    "  id 7   abbreviation 'en'  -> maps (KNOWN_CULTURE_CODES) and is the row Windows check T19 looks for",
+    "  id 14  abbreviation 'de'  -> maps; proves a second mapped code survives",
+    "  id 101 abbreviation 'aa'  -> real, unmappable by our table: must be counted as unmappable, NOT as an unread field",
+    "  id 102 abbreviation 'ab'  -> unmappable, and its `name` is non-latin, so it also exercises the name path",
+    "  id 103 abbreviation 'af'  -> maps to the legacy code 'af'",
+    "  id 106 abbreviation 'ar'  -> maps; duplicate guard below reuses it with a second id"
+  ],
+  "data": [
+    { "id": 7, "abbreviation": "en", "name": "English", "englishName": "English" },
+    { "id": 14, "abbreviation": "de", "name": "Deutsch", "englishName": "German" },
+    { "id": 101, "abbreviation": "aa", "name": "Afaraf", "englishName": "Afar" },
+    { "id": 102, "abbreviation": "ab", "name": "\u0430\u04e7\u0441\u0443\u0430 \u0431\u044b\u0437\u0448\u04d9\u0430", "englishName": "Abkhaz" },
+    { "id": 103, "abbreviation": "af", "name": "Afrikaans", "englishName": "Afrikaans" },
+    { "id": 106, "abbreviation": "ar", "name": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629", "englishName": "Arabic" },
+    { "id": 214, "abbreviation": "ar", "name": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629 (duplicate id)", "englishName": "Arabic" }
+  ]
+}

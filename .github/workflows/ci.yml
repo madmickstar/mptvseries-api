@@ -1,0 +1,108 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+    # Tags are how a release is identified, so the version chain gets checked on a tag push too. Without this
+    # job a tag can be pushed for a commit whose __version__ says something else, and nothing complains.
+    tags:
+      - "v*.*.*"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Ruff (lint + format)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[dev]"
+      # `tools/` is included because the audit scripts there are what prove the file.cs citations and
+      # the provenance table are real. Lint them or they silently rot into scratch-quality code.
+      - run: ruff check src tests tools
+      - run: ruff format --check src tests tools
+
+  typecheck:
+    name: mypy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[dev]"
+      # src only: tests/plugin_contract.py models C# semantics through dict/str duck-typing, and
+      # annotating it to satisfy mypy would obscure the source line references it exists to carry.
+      - run: mypy src
+
+  test:
+    name: pytest (${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[dev]"
+      # `live` is deselected on purpose: the suite must stay hermetic (no network, no key).
+      - run: pytest -m "not live"
+
+  version:
+    name: Version chain
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        # Tags are not fetched by default. A tag push that checks out only the commit still lets the tool read
+        # __version__ fine, but --require-tag would then report "tag does not exist" for a tag that plainly
+        # triggered this job — a false failure that reads like release drift.
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      # No package install: check_version.py is stdlib-only and deliberately import-free, so the version gate
+      # does not depend on the dependency set being resolvable.
+      - run: python3 tools/check_version.py
+      # Only meaningful on a tag push; on a branch commit there is legitimately no tag for it yet.
+      - if: startsWith(github.ref, 'refs/tags/v')
+        run: python3 tools/check_version.py --require-tag
+
+  live-smoke:
+    # Opt-in. Only runs when the repository variable TVDB_LIVE is set to "true" *and* the secret
+    # TVDB_API_KEY exists; otherwise every job in this matrix would fail on a fork or a fresh clone.
+    name: live v4 smoke test
+    if: vars.TVDB_LIVE == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[dev]"
+      - run: pytest -m live
+        env:
+          TVDB_API_KEY: ${{ secrets.TVDB_API_KEY }}
