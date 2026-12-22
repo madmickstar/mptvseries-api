@@ -19,6 +19,10 @@ README §Development and read what they print (trap 84: a number written into pr
   `check_version.py --require-tag` → `git tag -a vX.Y.Z` → rebuild artifacts from the tagged tree → push branch AND
   tags (`git push origin master && git push origin --tags`; a branch push publishes no tags, trap 37).
 
+## [0.8.1] - 2026-12-22
+
+- **Added:** provider logos on the About page: TMDb's logo, and text badges for TheTVDB and fanart.tv.
+
 ## [0.8.0] - 2026-12-22
 
 - **Changed:** saving in the GUI now applies the settings straight away. Only `HOST`, `PORT`, `SSL_CERTFILE` and

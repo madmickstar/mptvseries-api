@@ -124,3 +124,9 @@ def test_status_reports_a_rejected_tvdb_key(env_dir: Path) -> None:
     provider = api.get("/gui/status", auth=AUTH).json()["providers"][0]
     assert provider["state"] == "failed"
     assert "InvalidAPIKey" in provider["detail"]
+
+
+def test_provider_logos_ship_with_the_package(tmp_path: Path) -> None:
+    api = client(tmp_path, "pw")
+    for name in ("tvdb", "tmdb", "fanart"):
+        assert api.get(f"/gui/logo/{name}", auth=("u", "pw")).headers["content-type"] == "image/svg+xml"

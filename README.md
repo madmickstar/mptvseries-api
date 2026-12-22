@@ -68,8 +68,9 @@ The Home page picks the metadata provider and shows whether its API keys work. "
 edits made to `.env` by hand. From another machine, set `GUI_PASSWORD` in `.env` first (any username works). API keys are never
 sent back to the browser.
 
-**Logos:** put the official, unmodified files in `src/mptvseries_api/static/logos/` as `tvdb`, `tmdb` and
-`fanart` (`.svg` or `.png`). Get TMDb's from its logos and attribution page. They ship with the package.
+**Logos:** the About page shows the files in `src/mptvseries_api/static/logos/`. `tvdb.svg` and `fanart.svg` are
+this project's own text badges. `tmdb.svg` is TMDb's logo, which belongs to TMDB and is not covered by the MIT
+licence.
 
 ## Windows
 
