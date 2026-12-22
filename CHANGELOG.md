@@ -19,6 +19,11 @@ README §Development and read what they print (trap 84: a number written into pr
   `check_version.py --require-tag` → `git tag -a vX.Y.Z` → rebuild artifacts from the tagged tree → push branch AND
   tags (`git push origin master && git push origin --tags`; a branch push publishes no tags, trap 37).
 
+## [0.7.0] - 2026-12-22
+
+- **Changed:** new GUI layout with a left menu, cards, a logo and favicon, and an About page with a project
+  banner (also shown at the top of the README).
+
 ## [0.6.1] - 2026-12-22
 
 - **Fixed** (Windows): a client dropping its connection logged `ConnectionResetError: [WinError 10054]` from

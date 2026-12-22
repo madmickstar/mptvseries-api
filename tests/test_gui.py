@@ -28,6 +28,13 @@ def test_gui_is_the_default_page(tmp_path: Path) -> None:
         assert api.get("/about").status_code == 200  # the credits page stays public
 
 
+def test_page_assets_are_served(tmp_path: Path) -> None:
+    api = client(tmp_path, "pw")
+    for asset in ("favicon.svg", "banner.svg"):
+        response = api.get(f"/gui/{asset}", auth=("u", "pw"))
+        assert response.headers["content-type"] == "image/svg+xml"
+
+
 def test_save_keeps_comments_and_hides_secrets(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.chdir(tmp_path)
     for name in ("TVDB_API_KEY", "PORT", "LOG_FILE"):

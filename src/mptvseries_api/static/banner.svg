@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 988 245" role="img" aria-label="MPTVSeries-API" font-family="ui-monospace,Consolas,Menlo,monospace">
+<defs><radialGradient id="g" cx=".86" cy=".45" r=".55"><stop offset="0" stop-color="#4a3a3a"/><stop offset="1" stop-color="#0e1533"/></radialGradient>
+<pattern id="p" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#7f9cff" stroke-opacity=".08"/></pattern></defs>
+<rect width="988" height="245" rx="8" fill="url(#g)"/><rect width="988" height="245" rx="8" fill="url(#p)"/>
+<text x="48" y="48" fill="#6d7fd0" font-size="13">$ mptvseries-api</text>
+<text x="46" y="117" fill="#eef2ff" font-size="52" font-weight="700" textLength="430" lengthAdjust="spacingAndGlyphs">MPTVSeries-API</text>
+<text x="50" y="151" fill="#b9c4ee" font-size="17" font-family="system-ui,Segoe UI,sans-serif">Keep MP-TVSeries fetching TV metadata.</text>
+<rect x="50" y="179" width="94" height="25" rx="4" fill="#112c4a" stroke="#2f6d9e"/><text x="97.0" y="196" text-anchor="middle" fill="#7fdcff" font-size="12">MP-TVSeries</text><rect x="152" y="179" width="70" height="25" rx="4" fill="#112c4a" stroke="#2f6d9e"/><text x="187.0" y="196" text-anchor="middle" fill="#7fdcff" font-size="12">FastAPI</text><rect x="230" y="179" width="66" height="25" rx="4" fill="#112c4a" stroke="#2f6d9e"/><text x="263.0" y="196" text-anchor="middle" fill="#7fdcff" font-size="12">Python</text><rect x="304" y="179" width="70" height="25" rx="4" fill="#2b2130" stroke="#8a6a3c"/><text x="339.0" y="196" text-anchor="middle" fill="#ffc46b" font-size="12">TheTVDB</text><rect x="382" y="179" width="52" height="25" rx="4" fill="#2b2130" stroke="#8a6a3c"/><text x="408.0" y="196" text-anchor="middle" fill="#ffc46b" font-size="12">TMDb</text><rect x="442" y="179" width="76" height="25" rx="4" fill="#2b2130" stroke="#8a6a3c"/><text x="480.0" y="196" text-anchor="middle" fill="#ffc46b" font-size="12">fanart.tv</text>
+<path d="M628 123H672" stroke="#4dd2ff" stroke-width="2" stroke-dasharray="7 5"/><path d="M760 123H812" stroke="#ffb454" stroke-width="2" stroke-dasharray="7 5"/>
+<g fill="none" stroke="#4dd2ff" stroke-width="2"><rect x="550" y="88" width="78" height="70" rx="8"/><path d="M572 72l17 16 17-16"/><path d="M578 108l26 15-26 15z" fill="#4dd2ff"/></g>
+<rect x="672" y="85" width="88" height="76" rx="8" fill="#0b1026" stroke="#8ea2ff" stroke-width="1.5"/>
+<g fill="#dbe3ff" font-size="12"><text x="685" y="108">v1 XML</text><text x="685" y="127" fill="#8ea2ff">  ⇅</text><text x="685" y="147">v4 JSON</text></g>
+<g fill="#2b2130" stroke="#ffb454" stroke-width="2"><path d="M812 96v54c0 16 72 16 72 0V96"/><ellipse cx="848" cy="96" rx="36" ry="11"/><path d="M812 123c0 15 72 15 72 0" fill="none"/></g>
+<g fill="#8290bd" font-size="11" text-anchor="middle"><text x="589" y="205">plugin asks</text><text x="716" y="205">proxy translates</text><text x="848" y="205">provider answers</text></g>
+<path d="M4 243H690" stroke="#4dc3ff" stroke-width="3"/><path d="M690 243H984" stroke="#ffb454" stroke-width="3"/>
+</svg>

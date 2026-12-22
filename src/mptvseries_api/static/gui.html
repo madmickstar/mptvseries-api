@@ -3,43 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>mptvseries-api</title>
+<title>MPTVSeries-API</title>
+<link rel="icon" href="/gui/favicon.svg" type="image/svg+xml">
 <style>
-:root{color-scheme:dark;--cyan:#22e6ff;--pink:#ff2bd6;--lime:#a6ff00;--text:#e8f4ff;--dim:#8a9bb0;--line:#1d2633}
+:root{color-scheme:dark;--bg:#0d1019;--side:#171a21;--card:#1a1f2d;--line:#2a3142;--text:#e8ecf6;--dim:#8d96a8;--blue:#4da3ff}
 *{box-sizing:border-box}
-body{margin:0;background:#000;color:var(--text);font:15px/1.5 Bahnschrift,"Segoe UI",system-ui,sans-serif}
-.wrap{max-width:52rem;margin:auto;padding:1.5rem 1rem 6rem}
-h1{font-size:1.6rem;margin:0;text-shadow:0 0 14px var(--cyan)}
-h2{font-size:1.1rem;margin:2rem 0 .25rem;color:var(--cyan)}
-#path{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:1rem 0;color:var(--dim)}
-.node{border:1px solid var(--line);padding:.2rem .7rem}
-.on{color:var(--text);border-color:var(--lime);box-shadow:0 0 12px var(--lime)}
-nav{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-nav a{color:var(--dim);text-decoration:none;padding:.5rem 1rem;border-bottom:2px solid transparent}
-nav a[aria-current]{color:var(--cyan);border-color:var(--cyan);text-shadow:0 0 8px var(--cyan)}
-label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:.25rem 1rem;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--line)}
-small{grid-column:2;color:var(--pink)}
-input,select{width:100%;background:#000;color:var(--text);border:1px solid var(--line);padding:.45rem;font:inherit}
-input:focus,select:focus,button:focus-visible,a:focus-visible{outline:none;border-color:var(--cyan);box-shadow:0 0 10px var(--cyan)}
-footer{position:fixed;inset:auto 0 0;background:#000;border-top:1px solid var(--line);padding:.75rem 1rem;display:flex;gap:1rem;align-items:center;justify-content:center}
-button{background:#000;color:var(--pink);border:1px solid var(--pink);box-shadow:0 0 10px var(--pink);padding:.45rem 1.4rem;font:inherit;cursor:pointer}
-.logos{display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0}
-.logo{width:11rem;height:6rem;display:grid;place-items:center;border:1px solid var(--line);opacity:.45}
-.logo.on{opacity:1}
-.logo img{max-width:70%;max-height:3rem}
-.about a{color:var(--cyan)}
-dt{color:var(--dim)}dd{margin:0 0 .5rem;overflow-wrap:anywhere}
-@media(max-width:34rem){label{grid-template-columns:1fr}small{grid-column:1}}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 Inter,"Segoe UI",system-ui,sans-serif;display:grid;grid-template-columns:17rem minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);border-right:1px solid var(--line)}
+.brand{display:flex;gap:.8rem;align-items:center;padding:1.4rem 1.2rem;border-bottom:1px solid var(--line);font-size:1.15rem;font-weight:700}
+.brand img{width:26px;height:26px}
+nav{display:grid;gap:.25rem;padding:.8rem .5rem}
+nav a{display:flex;gap:.8rem;align-items:center;padding:.6rem .8rem;border-radius:6px;color:var(--dim);text-decoration:none;font-size:.95rem}
+nav a[aria-current]{background:#1f2e42;color:var(--blue)}
+nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+main{padding:2rem 1rem;width:100%;max-width:64rem;margin:auto;align-self:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.4rem 1.6rem;margin-bottom:1.25rem}
+.accent{border-left:3px solid var(--blue)}
+h2{font-size:1.1rem;margin:0 0 .5rem}
+p{color:var(--dim);margin:.3rem 0 .8rem}
+.banner{width:100%;display:block;margin-bottom:1.25rem}
+label,.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:.25rem 1rem;align-items:center;padding:.55rem 0;border-top:1px solid var(--line)}
+small{grid-column:2;color:#ffb454}
+input,select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:.45rem .6rem;font:inherit}
+.btn,button{display:inline-block;background:none;color:var(--blue);border:1px solid var(--line);border-radius:6px;padding:.45rem 1.1rem;margin-right:.6rem;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.pill{background:#22304a;color:var(--blue);border-radius:99px;padding:.1rem .6rem;font-size:.75rem;font-weight:700;margin-left:.6rem}
+.status{justify-self:end;background:#242a38;color:var(--dim)}
+.status.on{background:#17362a;color:#3ddc84}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1rem}
+dt{color:var(--dim);font-size:.75rem}dd{margin:0;overflow-wrap:anywhere}
+.row img{max-width:5rem;max-height:1.6rem;vertical-align:middle;margin-right:.6rem}
+#bar{display:flex;gap:1rem;align-items:center}
+@media(max-width:44rem){body{display:block}nav{grid-auto-flow:column;overflow-x:auto}label{grid-template-columns:1fr}small{grid-column:1}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>mptvseries-api</h1>
-<div id="path"></div>
-<nav id="nav"></nav>
-<form id="form"></form>
-</div>
-<footer id="bar"><button form="form">Save changes</button><span id="msg" role="status"></span></footer>
+<aside><div class="brand"><img src="/gui/favicon.svg" alt="">MPTVSeries-API</div><nav id="nav"></nav></aside>
+<main><form id="form"></form><div id="bar"><button form="form">Save changes</button><span id="msg" role="status"></span></div></main>
 <script>
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -67,40 +68,49 @@ function active() {
   return hasFanart ? ["tmdb", "fanart"] : ["tmdb"];
 }
 
+const ICONS = {Server: "M3 11l9-8 9 8M5 10v10h14V10", Providers: "M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0",
+  General: "M4 7h9m4 0h3M4 17h3m4 0h9M15 4v6M9 14v6", About: "M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v6M12 7v.5"};
+const card = (title, ...kids) => el("div", {className: "card"}, el("h2", {textContent: title}), ...kids);
+const out = (text, href, cls = "btn") => el("a", {textContent: text, href, className: cls, target: "_blank", rel: "noopener"});
+
 function mark() {
   const on = active();
-  $("path").replaceChildren(el("span", {className: "node on", textContent: "MP-TVSeries"}), "to",
-    el("span", {className: "node on", textContent: "this proxy"}), "to",
-    ...on.map(n => el("span", {className: "node on", textContent: NAMES[n]})));
-  document.querySelectorAll(".logo").forEach(n => n.classList.toggle("on", on.includes(n.dataset.name)));
+  document.querySelectorAll(".status").forEach(n => {
+    const used = on.includes(n.dataset.name);
+    n.classList.toggle("on", used);
+    n.textContent = used ? "ACTIVE" : "NOT IN USE";
+  });
 }
 
 function about() {
-  const link = (text, href) => el("p", {}, el("a", {textContent: text, href, target: "_blank", rel: "noopener"}));
-  const logos = Object.entries(NAMES).map(([key, name]) => {
-    const box = el("div", {className: "logo"},
-      data.logos.includes(key) ? el("img", {src: "/gui/logo/" + key, alt: name}) : name);
-    box.dataset.name = key;
-    return box;
+  const repo = "https://github.com/madmickstar/mptvseries-api";
+  const facts = {...data.build, Licence: "MIT"};
+  const hero = el("div", {className: "card accent"},
+    el("h2", {}, "MPTVSeries-API", el("span", {className: "pill", textContent: "v" + data.build.Version}), el("span", {className: "pill", textContent: "MIT"})),
+    el("p", {textContent: "A proxy that answers the MP-TVSeries plugin in TheTVDB's old v1 format, using a current metadata provider."}),
+    el("dl", {}, ...Object.entries(facts).map(([k, v]) => el("div", {}, el("dt", {textContent: k.toUpperCase()}), el("dd", {textContent: v})))),
+    out("github.com/madmickstar/mptvseries-api", repo), out("Original MP-TVSeries plugin", "https://github.com/damienhaynes/mptvseries"));
+  const sites = {tvdb: ["Metadata provided by TheTVDB", "https://thetvdb.com"], tmdb: ["Data and artwork from TMDb", "https://www.themoviedb.org"],
+    fanart: ["Series banners from fanart.tv", "https://fanart.tv"]};
+  const rows = Object.entries(sites).map(([key, [text, href]]) => {
+    const pill = el("span", {className: "pill status"});
+    pill.dataset.name = key;
+    const logo = data.logos.includes(key) ? el("img", {src: "/gui/logo/" + key, alt: NAMES[key]}) : "";
+    return el("div", {className: "row"}, el("span", {}, logo, out(text, href, "")), pill);
   });
-  return el("section", {className: "about"},
-    el("h2", {textContent: "Metadata providers"}), el("div", {className: "logos"}, ...logos),
-    el("p", {textContent: "This product uses the TMDB API but is not endorsed or certified by TMDB."}),
-    link("Metadata provided by TheTVDB", "https://thetvdb.com"),
-    link("Artwork from TMDb", "https://www.themoviedb.org"),
-    link("Banners from fanart.tv", "https://fanart.tv"),
-    el("h2", {textContent: "Build"}),
-    el("dl", {}, ...Object.entries(data.build).flatMap(([k, v]) => [el("dt", {textContent: k}), el("dd", {textContent: v})])),
-    el("h2", {textContent: "Links"}),
-    link("mptvseries-api on GitHub", "https://github.com/madmickstar/mptvseries-api"),
-    link("Original MP-TVSeries plugin", "https://github.com/damienhaynes/mptvseries"));
+  return el("section", {}, el("img", {className: "banner", src: "/gui/banner.svg", alt: "MPTVSeries-API"}), hero,
+    card("Metadata providers", ...rows, el("p", {textContent: "This product uses the TMDB API but is not endorsed or certified by TMDB."})));
 }
 
 function show() {
   const names = [...Object.keys(data.pages), "About"];
   const current = names.find(n => "#" + n.toLowerCase() === location.hash) || names[0];
-  $("nav").replaceChildren(...names.map(n => el("a", {href: "#" + n.toLowerCase(), textContent: n === "Server" ? "Home" : n,
-    ariaCurrent: n === current ? "page" : null})));
+  $("nav").replaceChildren(...names.map(n => {
+    const a = el("a", {href: "#" + n.toLowerCase(), ariaCurrent: n === current ? "page" : null});
+    a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
+    a.append(n === "Server" ? "Home" : n);
+    return a;
+  }));
   document.querySelectorAll("form > section").forEach(s => s.hidden = s.dataset.page !== current);
   $("bar").hidden = current === "About";
 }
@@ -112,7 +122,7 @@ async function load() {
   inputs = {};
   const pages = Object.entries(data.pages).map(([page, sections]) => {
     const s = el("section", {}, ...Object.entries(sections).flatMap(([title, fields]) =>
-      [el("h2", {textContent: title}), ...fields.map(field)]));
+      [card(title, ...fields.map(field))]));
     s.dataset.page = page;
     return s;
   });

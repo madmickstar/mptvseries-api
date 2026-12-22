@@ -182,6 +182,14 @@ def build_router(running: Settings) -> APIRouter:
             raise HTTPException(422, str(exc)) from None
         return {"message": "Saved. Restart mptvseries-api to apply."}
 
+    @router.get("/gui/favicon.svg")
+    def favicon() -> FileResponse:
+        return FileResponse(STATIC / "favicon.svg", media_type="image/svg+xml")
+
+    @router.get("/gui/banner.svg")
+    def banner() -> FileResponse:
+        return FileResponse(STATIC / "banner.svg", media_type="image/svg+xml")
+
     @router.get("/gui/logo/{name}")
     def logo(name: str) -> FileResponse:
         path = logo_path(name) if name in {"tvdb", "tmdb", "fanart"} else None
