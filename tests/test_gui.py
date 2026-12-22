@@ -130,3 +130,16 @@ def test_provider_logos_ship_with_the_package(tmp_path: Path) -> None:
     api = client(tmp_path, "pw")
     for name in ("tvdb", "tmdb", "fanart"):
         assert api.get(f"/gui/logo/{name}", auth=("u", "pw")).headers["content-type"] == "image/svg+xml"
+
+
+def test_logging_settings_are_drop_downs(env_dir: Path) -> None:
+    env = env_dir / ".env"
+    env.write_text(env.read_text() + "LOG_LEVEL=debug\nLOG_MAX_BYTES=20000000\n")
+    pages = TestClient(create_app(Settings())).get("/gui/config", auth=AUTH).json()["pages"]
+    fields = {f["name"]: f for f in pages["General"]["Logging"]}
+    assert fields["log_level"]["value"] == "DEBUG"
+    assert fields["log_level"]["options"] == ["CRITICAL", "ERROR", "WARNING", "INFO", "DEBUG"]
+    sizes = fields["log_max_bytes"]
+    assert dict(zip(sizes["options"], sizes["labels"], strict=True))["5242880"] == "5 MB"
+    assert sizes["labels"][-1] == "20,000,000 bytes"
+    assert list(pages) == ["Home", "Server", "Providers", "General"]

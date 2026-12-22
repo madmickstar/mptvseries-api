@@ -54,8 +54,7 @@ What differs under TMDb:
 cannot link to TheTVDB is published as `900000000 + TMDb id`. Episode ids are always of that synthetic
 form. The mapping is kept in `tmdb_ids.json` under `CACHE_DIR`, so keep that directory when upgrading.
 
-Test a fanart.tv key with `python -m mptvseries_api.fanart <tvdb_series_id>`. To show the TMDb logo on
-`/about`, download an approved one and point `TMDB_LOGO_PATH` at it.
+Test a fanart.tv key with `python -m mptvseries_api.fanart <tvdb_series_id>`.
 
 ---
 
@@ -236,7 +235,6 @@ same way as the tables below. A real environment variable wins over `.env`, and 
 | `TMDB_BASE_URL` | `https://api.themoviedb.org/3` | TMDb API address |
 | `TMDB_IMAGE_ORIGIN` | `https://image.tmdb.org/t/p` | TMDb image host |
 | `FANART_BASE_URL` | `https://webservice.fanart.tv/v3.2` | fanart.tv API address |
-| `TMDB_LOGO_PATH` | – | logo file shown on `/about` |
 
 ### TVDB settings
 

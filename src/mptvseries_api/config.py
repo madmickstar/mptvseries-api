@@ -55,7 +55,6 @@ class Settings(BaseSettings):
     )
     tmdb_base_url: str = "https://api.themoviedb.org/3"
     tmdb_image_origin: str = "https://image.tmdb.org/t/p"
-    tmdb_logo_path: Path | None = None
     fanart_api_key: str | None = Field(
         default=None,
         description="fanart.tv project key. Adds series banners under the tmdb provider.",

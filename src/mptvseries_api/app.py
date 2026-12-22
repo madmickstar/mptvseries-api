@@ -30,6 +30,7 @@ import re
 from collections.abc import Callable
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -52,6 +53,7 @@ from .updates import UpdatesBuilder
 from .v4client import V4Client, V4Error, V4NotFound
 from .xmlout import child, element, error_document, status_document, to_bytes
 
+_TMDB_LOGO = Path(__file__).parent / "static" / "logos" / "tmdb.svg"
 _TMDB_IMAGE = re.compile(r"tmdb/[a-z]+/(original|w\d+)/([A-Za-z0-9_-]+\.(?:jpg|png|svg))")
 _FANART_IMAGE = re.compile(r"fanart/series/([A-Za-z0-9_\-./()]+\.(?:jpg|png))")
 log = logging.getLogger("mptvseries_api.app")
@@ -755,23 +757,19 @@ def _register_routes(app: FastAPI) -> None:
 
     # ----------------------------------------------------------------- credits
     @app.get("/about", response_class=HTMLResponse, tags=["diagnostics"])
-    async def about(request: Request) -> HTMLResponse:
-        logo_path = state(request).settings.tmdb_logo_path
-        logo = '<p><a href="/about/tmdb-logo"><img src="/about/tmdb-logo" alt="TMDB" width="120"></a></p>'
+    async def about() -> HTMLResponse:
         return HTMLResponse(
             "<!doctype html><meta charset=utf-8><title>About mptvseries_api</title>"
             f"<h1>mptvseries_api {__version__}</h1><h2>Credits</h2>"
-            f"{logo if logo_path and logo_path.is_file() else ''}<p>{NOTICE}</p>"
+            '<p><a href="/about/tmdb-logo"><img src="/about/tmdb-logo" alt="TMDB" width="120"></a></p>'
+            f"<p>{NOTICE}</p>"
             '<p>Series banners from <a href="https://fanart.tv">fanart.tv</a>.</p>'
             '<p><a href="https://www.themoviedb.org">themoviedb.org</a></p>'
         )
 
     @app.get("/about/tmdb-logo", include_in_schema=False)
-    async def tmdb_logo(request: Request) -> Response:
-        logo_path = state(request).settings.tmdb_logo_path
-        if not logo_path or not logo_path.is_file():
-            return Response(status_code=404)
-        return FileResponse(logo_path)
+    async def tmdb_logo() -> FileResponse:
+        return FileResponse(_TMDB_LOGO, media_type="image/svg+xml")
 
     # ------------------------------------------------------------- diagnostics
     @app.get("/healthz", tags=["diagnostics"])

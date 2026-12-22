@@ -31,8 +31,10 @@ NEEDS_RESTART = ("host", "port", "ssl_certfile", "ssl_keyfile")
 SECRETS = {"tvdb_api_key", "tvdb_pin", "tmdb_token", "fanart_api_key", "fanart_client_key"}
 
 PAGES: dict[str, dict[str, str]] = {
-    "Server": {
+    "Home": {
         "Metadata provider": "metadata_provider",
+    },
+    "Server": {
         "Address": "host port public_base_url",
         "Certificates": "ssl_certfile ssl_keyfile",
     },
@@ -49,9 +51,10 @@ PAGES: dict[str, dict[str, str]] = {
         "Connection": "request_timeout retry_max_attempts backoff_initial backoff_max "
         "min_request_interval token_ttl_seconds",
         "Cache": "cache_dir ttl_search ttl_series ttl_episodes ttl_artwork ttl_updates ttl_languages",
-        "Logos": "tmdb_logo_path",
     },
 }
+LOG_LEVELS = ["CRITICAL", "ERROR", "WARNING", "INFO", "DEBUG"]
+LOG_SIZES_MB = (1, 2, 3, 5, 7, 10)
 EDITABLE = {n for page in PAGES.values() for names in page.values() for n in names.split()}
 
 
@@ -65,6 +68,17 @@ def _field(name: str, settings: Settings) -> dict[str, Any]:
     annotation = Settings.model_fields[name].annotation
     value = _text(getattr(settings, name))
     options = ["true", "false"] if annotation is bool else [a for a in get_args(annotation) if isinstance(a, str)]
+    labels = list(options)
+    if name == "log_level":
+        value = value.upper()
+        options, labels = list(LOG_LEVELS), list(LOG_LEVELS)
+    if name == "log_max_bytes":
+        options = [str(mb * 1024 * 1024) for mb in LOG_SIZES_MB]
+        labels = [f"{mb} MB" for mb in LOG_SIZES_MB]
+        # A size set by hand stays selectable, so the page does not misreport it.
+        if value not in options:
+            options.append(value)
+            labels.append(f"{int(value):,} bytes")
     return {
         "name": name,
         "label": name.upper(),
@@ -72,6 +86,7 @@ def _field(name: str, settings: Settings) -> dict[str, Any]:
         "is_set": bool(value),
         "secret": name in SECRETS,
         "options": options,
+        "labels": labels,
         "from_environment": name.upper() in {k.upper() for k in os.environ},
     }
 
@@ -167,9 +182,7 @@ def build_router(
     router = APIRouter(dependencies=[Depends(guard)], include_in_schema=False)
 
     def logo_path(name: str) -> Path | None:
-        custom = current().tmdb_logo_path if name == "tmdb" else None
-        candidates = [Path(custom)] if custom else []
-        candidates += [STATIC / "logos" / f"{name}{ext}" for ext in (".svg", ".png")]
+        candidates = [STATIC / "logos" / f"{name}{ext}" for ext in (".svg", ".png")]
         return next((p for p in candidates if p.is_file()), None)
 
     @router.get("/", response_class=HTMLResponse)

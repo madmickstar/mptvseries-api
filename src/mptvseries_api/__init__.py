@@ -5,7 +5,7 @@ Public surface is intentionally tiny; everything else lives in submodules.
 
 from __future__ import annotations
 
-__version__ = "0.8.1"
+__version__ = "0.9.0"
 
 from .app import create_app
 from .config import Settings, get_settings

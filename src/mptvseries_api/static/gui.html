@@ -54,7 +54,7 @@ let data, inputs = {};
 
 function field(f) {
   const input = f.options.length
-    ? el("select", {}, ...f.options.map(o => el("option", {value: o, textContent: o})))
+    ? el("select", {}, ...f.options.map((o, i) => el("option", {value: o, textContent: f.labels[i]})))
     : el("input", {type: f.secret ? "password" : "text", autocomplete: "off",
         placeholder: f.secret && f.is_set ? "Set. Leave blank to keep it" : "Default"});
   input.value = f.value;
@@ -73,7 +73,7 @@ function active() {
   return hasFanart ? ["tmdb", "fanart"] : ["tmdb"];
 }
 
-const ICONS = {Server: "M3 11l9-8 9 8M5 10v10h14V10", Providers: "M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0",
+const ICONS = {Home: "M3 11l9-8 9 8M5 10v10h14V10", Server: "M4 4h16v6H4zM4 14h16v6H4zM8 7h.5M8 17h.5", Providers: "M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0",
   General: "M4 7h9m4 0h3M4 17h3m4 0h9M15 4v6M9 14v6", About: "M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v6M12 7v.5"};
 const card = (title, ...kids) => el("div", {className: "card"}, el("h2", {textContent: title}), ...kids);
 const out = (text, href, cls = "btn") => el("a", {textContent: text, href, className: cls, target: "_blank", rel: "noopener"});
@@ -159,7 +159,7 @@ function show() {
   $("nav").replaceChildren(...names.map(n => {
     const a = el("a", {href: "#" + n.toLowerCase(), ariaCurrent: n === current ? "page" : null});
     a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
-    a.append(n === "Server" ? "Home" : n);
+    a.append(n);
     return a;
   }));
   document.querySelectorAll("form > section").forEach(s => s.hidden = s.dataset.page !== current);
@@ -175,7 +175,7 @@ async function load() {
     const s = el("section", {}, ...Object.entries(sections).flatMap(([title, fields]) =>
       [card(title, ...fields.map(field))]));
     s.dataset.page = page;
-    if (page === "Server") homeCards(s);
+    if (page === "Home") homeCards(s);
     return s;
   });
   const last = about();

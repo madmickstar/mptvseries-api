@@ -19,6 +19,12 @@ README §Development and read what they print (trap 84: a number written into pr
   `check_version.py --require-tag` → `git tag -a vX.Y.Z` → rebuild artifacts from the tagged tree → push branch AND
   tags (`git push origin master && git push origin --tags`; a branch push publishes no tags, trap 37).
 
+## [0.9.0] - 2026-12-22
+
+- **Changed:** the address and certificate settings moved from Home to a new Server page.
+- **Changed:** `LOG_LEVEL` and `LOG_MAX_BYTES` are drop-down lists in the GUI. Sizes are shown in MB.
+- **Removed:** the `TMDB_LOGO_PATH` setting. TMDb's logo now ships with the package. An old line in `.env` is ignored.
+
 ## [0.8.1] - 2026-12-22
 
 - **Added:** provider logos on the About page: TMDb's logo, and text badges for TheTVDB and fanart.tv.
