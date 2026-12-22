@@ -102,7 +102,7 @@ include = [
     "LICENSE",
     "install.bat",
     "start.bat",
-    "mptvseries-api.service",
+    "deploy/systemd/mptvseries-api.service",
     ".env.example",
     "certs/README.md",
     "docs/route-map.md",

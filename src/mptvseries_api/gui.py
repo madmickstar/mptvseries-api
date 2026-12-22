@@ -1,4 +1,4 @@
-"""Settings GUI at /gui. Reads and writes `.env`; changes apply after a restart."""
+"""Settings GUI, served at /. Reads and writes `.env`; changes apply after a restart."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any, get_args
 
 from fastapi import APIRouter, Depends, HTTPException, Request
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from pydantic import ValidationError
 
 from . import __version__
@@ -133,7 +133,7 @@ def build_router(running: Settings) -> APIRouter:
         if client not in LOOPBACK or request.url.hostname not in LOOPBACK:
             raise HTTPException(403, "Open this from the server itself, or set GUI_PASSWORD in .env.")
 
-    router = APIRouter(prefix="/gui", dependencies=[Depends(guard)], include_in_schema=False)
+    router = APIRouter(dependencies=[Depends(guard)], include_in_schema=False)
 
     def logo_path(name: str) -> Path | None:
         custom = running.tmdb_logo_path if name == "tmdb" else None
@@ -141,11 +141,15 @@ def build_router(running: Settings) -> APIRouter:
         candidates += [STATIC / "logos" / f"{name}{ext}" for ext in (".svg", ".png")]
         return next((p for p in candidates if p.is_file()), None)
 
-    @router.get("", response_class=HTMLResponse)
+    @router.get("/", response_class=HTMLResponse)
     def page() -> str:
         return (STATIC / "gui.html").read_text(encoding="utf-8")
 
-    @router.get("/config")
+    @router.get("/gui")
+    def old_address() -> RedirectResponse:
+        return RedirectResponse("/")
+
+    @router.get("/gui/config")
     def config() -> dict[str, Any]:
         try:
             current = Settings()
@@ -165,7 +169,7 @@ def build_router(running: Settings) -> APIRouter:
             },
         }
 
-    @router.post("/config")
+    @router.post("/gui/config")
     def update(changes: dict[str, str], request: Request) -> dict[str, str]:
         # A custom header cannot be sent cross-site without CORS, which is not enabled.
         if request.headers.get("x-gui") != "1":
@@ -178,7 +182,7 @@ def build_router(running: Settings) -> APIRouter:
             raise HTTPException(422, str(exc)) from None
         return {"message": "Saved. Restart mptvseries-api to apply."}
 
-    @router.get("/logo/{name}")
+    @router.get("/gui/logo/{name}")
     def logo(name: str) -> FileResponse:
         path = logo_path(name) if name in {"tvdb", "tmdb", "fanart"} else None
         if path is None:

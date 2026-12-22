@@ -19,6 +19,12 @@ README §Development and read what they print (trap 84: a number written into pr
   `check_version.py --require-tag` → `git tag -a vX.Y.Z` → rebuild artifacts from the tagged tree → push branch AND
   tags (`git push origin master && git push origin --tags`; a branch push publishes no tags, trap 37).
 
+## [0.6.0] - 2026-12-22
+
+- **Changed:** the settings GUI is now the default page at `/` (`/gui` redirects there). The plain credits
+  page stays at `/about`.
+- **Changed:** the systemd unit moved to `deploy/systemd/mptvseries-api.service`.
+
 ## [0.5.0] - 2026-12-22
 
 - **Added** a settings GUI at `/gui` (server, providers, general and about pages), protected by

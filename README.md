@@ -59,7 +59,7 @@ Test a fanart.tv key with `python -m mptvseries_api.fanart <tvdb_series_id>`. To
 
 ## Settings GUI
 
-Open `https://localhost:8443/gui` to edit settings in a browser. It saves to `.env`; restart the app to
+Open `https://localhost:8443/` to edit settings in a browser. It saves to `.env`; restart the app to
 apply. From another machine, set `GUI_PASSWORD` in `.env` first (any username works). API keys are never
 sent back to the browser.
 
@@ -103,7 +103,7 @@ sudo cp .env.example .env                   # then edit it
 sudo useradd --system --home-dir /opt/mptvseries-api --shell /usr/sbin/nologin mptvseries
 sudo chown -R mptvseries:mptvseries /opt/mptvseries-api
 sudo chmod 600 .env certs/key.pem
-sudo cp mptvseries-api.service /etc/systemd/system/
+sudo cp deploy/systemd/mptvseries-api.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now mptvseries-api
 systemctl status mptvseries-api             # logs: journalctl -u mptvseries-api -f
@@ -469,12 +469,13 @@ src/mptvseries_api/
   tmdb.py       TMDb provider
   fanart.py     fanart.tv series banners
   logsetup.py   rotating log setup
+  gui.py        settings GUI (page in static/)
   cli.py        serve / check / probe
 ```
 
 ## Versions and releases
 
-**Current release: `0.5.0`.** The number lives in exactly one place, `src/mptvseries_api/__init__.py`
+**Current release: `0.6.0`.** The number lives in exactly one place, `src/mptvseries_api/__init__.py`
 (`__version__`), and everything else about a release is derived from it — which is why bumping it is a one-line
 change here rather than a hunt through files that quoted the old number:
 
@@ -493,7 +494,7 @@ current state must be updated with a bump; lines recording what an earlier build
   field all read `__version__`. A running proxy tells you which release it is:
 
   ```bash
-  mptvseries-api --version          # mptvseries_api 0.5.0
+  mptvseries-api --version          # mptvseries_api 0.6.0
   curl -sk https://localhost:8443/debug/openapi.json | python3 -c "import sys,json;print(json.load(sys.stdin)['info']['version'])"
   ```
 
@@ -521,10 +522,10 @@ To release:
 ```bash
 python3 tools/check_version.py                       # green before you touch anything
 # set __version__ in src/mptvseries_api/__init__.py, add a matching CHANGELOG.md section
-git commit -am "Release v0.5.0"
+git commit -am "Release v0.6.0"
 python3 tools/check_version.py --require-tag         # tells you the tag is missing
-git tag -a v0.5.0 -m "mptvseries-api v0.5.0"
-git push origin master && git push origin v0.5.0     # tags do not travel with a normal branch push
+git tag -a v0.6.0 -m "mptvseries-api v0.6.0"
+git push origin master && git push origin v0.6.0     # tags do not travel with a normal branch push
 ```
 
 ## Naming

@@ -17,7 +17,15 @@ def client(tmp_path: Path, password: str | None) -> TestClient:
 def test_remote_client_needs_password(tmp_path: Path) -> None:
     assert client(tmp_path, None).get("/gui/config").status_code == 403
     assert client(tmp_path, "pw").get("/gui/config").status_code == 401
-    assert client(tmp_path, "pw").get("/gui", auth=("any", "pw")).status_code == 200
+    assert client(tmp_path, "pw").get("/", auth=("any", "pw")).status_code == 200
+
+
+def test_gui_is_the_default_page(tmp_path: Path) -> None:
+    with client(tmp_path, "pw") as api:  # /about needs the app started
+        assert "Save changes" in api.get("/", auth=("u", "pw")).text
+        moved = api.get("/gui", auth=("u", "pw"), follow_redirects=False)
+        assert moved.headers["location"] == "/"
+        assert api.get("/about").status_code == 200  # the credits page stays public
 
 
 def test_save_keeps_comments_and_hides_secrets(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

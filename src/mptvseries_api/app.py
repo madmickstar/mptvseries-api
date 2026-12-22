@@ -688,7 +688,6 @@ def _register_routes(app: FastAPI) -> None:
         return StreamingResponse(stream(), media_type=media_type, status_code=200, headers=headers)
 
     # ----------------------------------------------------------------- credits
-    @app.get("/", response_class=HTMLResponse, include_in_schema=False)
     @app.get("/about", response_class=HTMLResponse, tags=["diagnostics"])
     async def about(request: Request) -> HTMLResponse:
         logo_path = state(request).settings.tmdb_logo_path
