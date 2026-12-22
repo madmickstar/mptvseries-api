@@ -41,6 +41,7 @@ from .cache import DiskCache, TTLCache
 from .config import UPDATE_WINDOWS, Settings, get_settings
 from .errors import UpstreamUnavailable
 from .fanart import ASSET_HOST, FanartClient
+from .gui import build_router
 from .langs import LANGUAGE_CODE_KEYS, LanguageRecordView, language_record_view
 from .logsetup import configure_logging
 from .search import SeriesSearch
@@ -325,6 +326,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.settings = resolved
     app.add_middleware(CollapseSlashes)
+    app.include_router(build_router(resolved))
 
     _register_error_handlers(app)
     _register_routes(app)

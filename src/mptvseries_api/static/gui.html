@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mptvseries-api</title>
+<style>
+:root{color-scheme:dark;--cyan:#22e6ff;--pink:#ff2bd6;--lime:#a6ff00;--text:#e8f4ff;--dim:#8a9bb0;--line:#1d2633}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:var(--text);font:15px/1.5 Bahnschrift,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:52rem;margin:auto;padding:1.5rem 1rem 6rem}
+h1{font-size:1.6rem;margin:0;text-shadow:0 0 14px var(--cyan)}
+h2{font-size:1.1rem;margin:2rem 0 .25rem;color:var(--cyan)}
+#path{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:1rem 0;color:var(--dim)}
+.node{border:1px solid var(--line);padding:.2rem .7rem}
+.on{color:var(--text);border-color:var(--lime);box-shadow:0 0 12px var(--lime)}
+nav{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+nav a{color:var(--dim);text-decoration:none;padding:.5rem 1rem;border-bottom:2px solid transparent}
+nav a[aria-current]{color:var(--cyan);border-color:var(--cyan);text-shadow:0 0 8px var(--cyan)}
+label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:.25rem 1rem;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--line)}
+small{grid-column:2;color:var(--pink)}
+input,select{width:100%;background:#000;color:var(--text);border:1px solid var(--line);padding:.45rem;font:inherit}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:none;border-color:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+footer{position:fixed;inset:auto 0 0;background:#000;border-top:1px solid var(--line);padding:.75rem 1rem;display:flex;gap:1rem;align-items:center;justify-content:center}
+button{background:#000;color:var(--pink);border:1px solid var(--pink);box-shadow:0 0 10px var(--pink);padding:.45rem 1.4rem;font:inherit;cursor:pointer}
+.logos{display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0}
+.logo{width:11rem;height:6rem;display:grid;place-items:center;border:1px solid var(--line);opacity:.45}
+.logo.on{opacity:1}
+.logo img{max-width:70%;max-height:3rem}
+.about a{color:var(--cyan)}
+dt{color:var(--dim)}dd{margin:0 0 .5rem;overflow-wrap:anywhere}
+@media(max-width:34rem){label{grid-template-columns:1fr}small{grid-column:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>mptvseries-api</h1>
+<div id="path"></div>
+<nav id="nav"></nav>
+<form id="form"></form>
+</div>
+<footer id="bar"><button form="form">Save changes</button><span id="msg" role="status"></span></footer>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const NAMES = {tvdb: "TheTVDB", tmdb: "TMDb", fanart: "fanart.tv"};
+let data, inputs = {};
+
+function field(f) {
+  const input = f.options.length
+    ? el("select", {}, ...f.options.map(o => el("option", {value: o, textContent: o})))
+    : el("input", {type: f.secret ? "password" : "text", autocomplete: "off",
+        placeholder: f.secret && f.is_set ? "Set. Leave blank to keep it" : "Default"});
+  input.value = f.value;
+  input.dataset.was = f.value;
+  input.oninput = mark;
+  inputs[f.name] = input;
+  const row = el("label", {}, f.label, input);
+  if (f.from_environment) row.append(el("small", {textContent: "Set by an environment variable, which overrides this file."}));
+  return row;
+}
+
+function active() {
+  if (inputs.metadata_provider.value !== "tmdb") return ["tvdb"];
+  const fanart = inputs.fanart_api_key;
+  const hasFanart = fanart.value || data.pages.Providers["fanart.tv"][0].is_set;
+  return hasFanart ? ["tmdb", "fanart"] : ["tmdb"];
+}
+
+function mark() {
+  const on = active();
+  $("path").replaceChildren(el("span", {className: "node on", textContent: "MP-TVSeries"}), "to",
+    el("span", {className: "node on", textContent: "this proxy"}), "to",
+    ...on.map(n => el("span", {className: "node on", textContent: NAMES[n]})));
+  document.querySelectorAll(".logo").forEach(n => n.classList.toggle("on", on.includes(n.dataset.name)));
+}
+
+function about() {
+  const link = (text, href) => el("p", {}, el("a", {textContent: text, href, target: "_blank", rel: "noopener"}));
+  const logos = Object.entries(NAMES).map(([key, name]) => {
+    const box = el("div", {className: "logo"},
+      data.logos.includes(key) ? el("img", {src: "/gui/logo/" + key, alt: name}) : name);
+    box.dataset.name = key;
+    return box;
+  });
+  return el("section", {className: "about"},
+    el("h2", {textContent: "Metadata providers"}), el("div", {className: "logos"}, ...logos),
+    el("p", {textContent: "This product uses the TMDB API but is not endorsed or certified by TMDB."}),
+    link("Metadata provided by TheTVDB", "https://thetvdb.com"),
+    link("Artwork from TMDb", "https://www.themoviedb.org"),
+    link("Banners from fanart.tv", "https://fanart.tv"),
+    el("h2", {textContent: "Build"}),
+    el("dl", {}, ...Object.entries(data.build).flatMap(([k, v]) => [el("dt", {textContent: k}), el("dd", {textContent: v})])),
+    el("h2", {textContent: "Links"}),
+    link("mptvseries-api on GitHub", "https://github.com/madmickstar/mptvseries-api"),
+    link("Original MP-TVSeries plugin", "https://github.com/damienhaynes/mptvseries"));
+}
+
+function show() {
+  const names = [...Object.keys(data.pages), "About"];
+  const current = names.find(n => "#" + n.toLowerCase() === location.hash) || names[0];
+  $("nav").replaceChildren(...names.map(n => el("a", {href: "#" + n.toLowerCase(), textContent: n === "Server" ? "Home" : n,
+    ariaCurrent: n === current ? "page" : null})));
+  document.querySelectorAll("form > section").forEach(s => s.hidden = s.dataset.page !== current);
+  $("bar").hidden = current === "About";
+}
+
+async function load() {
+  const res = await fetch("/gui/config");
+  if (!res.ok) { $("msg").textContent = "Could not load settings."; return; }
+  data = await res.json();
+  inputs = {};
+  const pages = Object.entries(data.pages).map(([page, sections]) => {
+    const s = el("section", {}, ...Object.entries(sections).flatMap(([title, fields]) =>
+      [el("h2", {textContent: title}), ...fields.map(field)]));
+    s.dataset.page = page;
+    return s;
+  });
+  const last = about();
+  last.dataset.page = "About";
+  $("form").replaceChildren(...pages, last);
+  mark();
+  show();
+}
+
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  const changes = Object.fromEntries(Object.entries(inputs)
+    .filter(([, i]) => i.value !== i.dataset.was).map(([name, i]) => [name, i.value]));
+  if (!Object.keys(changes).length) { $("msg").textContent = "Nothing has changed."; return; }
+  const res = await fetch("/gui/config", {method: "POST", headers: {"Content-Type": "application/json", "X-GUI": "1"}, body: JSON.stringify(changes)});
+  const body = await res.json();
+  if (res.ok) await load();
+  $("msg").textContent = body.message || body.detail;
+};
+addEventListener("hashchange", show);
+load();
+</script>
+</body>
+</html>

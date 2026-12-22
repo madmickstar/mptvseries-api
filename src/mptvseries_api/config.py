@@ -45,6 +45,9 @@ class Settings(BaseSettings):
     )
 
     # ---------------------------------------------------------------- upstream
+    # Password for the settings GUI at /gui. Unset = only reachable from the server itself.
+    gui_password: str | None = None
+
     metadata_provider: Literal["tvdb", "tmdb"] = "tvdb"
     tmdb_token: str | None = Field(
         default=None,

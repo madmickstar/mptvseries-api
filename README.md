@@ -57,6 +57,15 @@ Test a fanart.tv key with `python -m mptvseries_api.fanart <tvdb_series_id>`. To
 
 ---
 
+## Settings GUI
+
+Open `https://localhost:8443/gui` to edit settings in a browser. It saves to `.env`; restart the app to
+apply. From another machine, set `GUI_PASSWORD` in `.env` first (any username works). API keys are never
+sent back to the browser.
+
+**Logos:** put the official, unmodified files in `src/mptvseries_api/static/logos/` as `tvdb`, `tmdb` and
+`fanart` (`.svg` or `.png`). Get TMDb's from its logos and attribution page. They ship with the package.
+
 ## Windows
 
 Needs [Python 3.10 or newer](https://www.python.org/downloads/).
@@ -465,7 +474,7 @@ src/mptvseries_api/
 
 ## Versions and releases
 
-**Current release: `0.4.0`.** The number lives in exactly one place, `src/mptvseries_api/__init__.py`
+**Current release: `0.5.0`.** The number lives in exactly one place, `src/mptvseries_api/__init__.py`
 (`__version__`), and everything else about a release is derived from it — which is why bumping it is a one-line
 change here rather than a hunt through files that quoted the old number:
 
@@ -484,7 +493,7 @@ current state must be updated with a bump; lines recording what an earlier build
   field all read `__version__`. A running proxy tells you which release it is:
 
   ```bash
-  mptvseries-api --version          # mptvseries_api 0.4.0
+  mptvseries-api --version          # mptvseries_api 0.5.0
   curl -sk https://localhost:8443/debug/openapi.json | python3 -c "import sys,json;print(json.load(sys.stdin)['info']['version'])"
   ```
 
@@ -512,10 +521,10 @@ To release:
 ```bash
 python3 tools/check_version.py                       # green before you touch anything
 # set __version__ in src/mptvseries_api/__init__.py, add a matching CHANGELOG.md section
-git commit -am "Release v0.4.0"
+git commit -am "Release v0.5.0"
 python3 tools/check_version.py --require-tag         # tells you the tag is missing
-git tag -a v0.4.0 -m "mptvseries-api v0.4.0"
-git push origin master && git push origin v0.4.0     # tags do not travel with a normal branch push
+git tag -a v0.5.0 -m "mptvseries-api v0.5.0"
+git push origin master && git push origin v0.5.0     # tags do not travel with a normal branch push
 ```
 
 ## Naming

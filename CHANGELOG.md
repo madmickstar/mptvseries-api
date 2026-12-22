@@ -19,6 +19,11 @@ README §Development and read what they print (trap 84: a number written into pr
   `check_version.py --require-tag` → `git tag -a vX.Y.Z` → rebuild artifacts from the tagged tree → push branch AND
   tags (`git push origin master && git push origin --tags`; a branch push publishes no tags, trap 37).
 
+## [0.5.0] - 2026-12-22
+
+- **Added** a settings GUI at `/gui` (server, providers, general and about pages), protected by
+  `GUI_PASSWORD` or limited to the local machine when no password is set.
+
 ## [0.4.0] - 2026-12-22
 
 - **Added** `install.bat` and `start.bat` for Windows. `start.bat /scheduled` is for Task Scheduler.
