@@ -61,8 +61,11 @@ Test a fanart.tv key with `python -m mptvseries_api.fanart <tvdb_series_id>`. To
 
 ## Settings GUI
 
-Open `https://localhost:8443/` to edit settings in a browser. It saves to `.env`; restart the app to
-apply. From another machine, set `GUI_PASSWORD` in `.env` first (any username works). API keys are never
+Open `https://localhost:8443/` to edit settings in a browser. It saves to `.env` and applies the change
+straight away; only `HOST`, `PORT`, `SSL_CERTFILE` and `SSL_KEYFILE` need a restart.
+
+The Home page picks the metadata provider and shows whether its API keys work. "Reload settings" picks up
+edits made to `.env` by hand. From another machine, set `GUI_PASSWORD` in `.env` first (any username works). API keys are never
 sent back to the browser.
 
 **Logos:** put the official, unmodified files in `src/mptvseries_api/static/logos/` as `tvdb`, `tmdb` and

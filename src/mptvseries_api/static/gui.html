@@ -34,7 +34,12 @@ input,select{width:100%;background:var(--bg);color:var(--text);border:1px solid 
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1rem}
 dt{color:var(--dim);font-size:.75rem}dd{margin:0;overflow-wrap:anywhere}
 .row img{max-width:5rem;max-height:1.6rem;vertical-align:middle;margin-right:.6rem}
-#bar{display:flex;gap:1rem;align-items:center}
+#bar{display:flex;gap:1rem;align-items:center;position:sticky;bottom:0;background:var(--bg);padding:.7rem 0}
+.health{justify-self:end;background:#242a38;color:var(--dim)}
+.health.ok{background:#17362a;color:#3ddc84}
+.health.failed{background:#3d1d24;color:#ff6b7d}
+.row small{grid-column:1/-1;color:var(--dim);overflow-wrap:anywhere}
+.actions{margin-top:.8rem}
 @media(max-width:44rem){body{display:block}nav{grid-auto-flow:column;overflow-x:auto}label{grid-template-columns:1fr}small{grid-column:1}}
 </style>
 </head>
@@ -82,6 +87,52 @@ function mark() {
   });
 }
 
+const post = (url, body) => fetch(url, {method: "POST", headers: {"Content-Type": "application/json", "X-GUI": "1"}, body: body && JSON.stringify(body)});
+
+const pending = () => Object.fromEntries(Object.entries(inputs)
+  .filter(([, i]) => i.value !== i.dataset.was).map(([name, i]) => [name, i.value]));
+
+const STATES = {ok: "WORKING", failed: "NOT WORKING", off: "NOT SET UP", checking: "CHECKING"};
+
+function healthRow(name, state, detail) {
+  return el("div", {className: "row"}, el("span", {textContent: name}),
+    el("span", {className: "pill health " + state, textContent: STATES[state]}), el("small", {textContent: detail}));
+}
+
+async function checkStatus() {
+  const list = $("health");
+  list.replaceChildren(healthRow("Metadata provider", "checking", "Contacting the provider."));
+  try {
+    const res = await fetch("/gui/status");
+    if (!res.ok) throw new Error();
+    const body = await res.json();
+    const rows = body.providers.map(p => healthRow(p.name, p.state, p.detail));
+    if (body.restart_needed.length) rows.push(el("p", {textContent: "Restart mptvseries-api to apply " + body.restart_needed.join(", ") + "."}));
+    list.replaceChildren(...rows);
+  } catch {
+    list.replaceChildren(el("p", {textContent: "Could not check the provider. Is mptvseries-api still running?"}));
+  }
+}
+
+async function reload() {
+  const res = await post("/gui/reload");
+  const body = await res.json();
+  if (res.ok) {
+    // Redrawing the page would throw away anything typed but not saved.
+    if (Object.keys(pending()).length) await checkStatus(); else await load();
+  }
+  $("msg").textContent = body.message || body.detail;
+}
+
+function homeCards(section) {
+  const provider = section.firstElementChild;
+  provider.classList.add("accent");
+  provider.after(card("Provider status", el("div", {id: "health", role: "status"}),
+    el("div", {className: "actions"},
+      el("button", {type: "button", textContent: "Check again", onclick: checkStatus}),
+      el("button", {type: "button", textContent: "Reload settings", onclick: reload}))));
+}
+
 function about() {
   const repo = "https://github.com/madmickstar/mptvseries-api";
   const facts = {...data.build, Licence: "MIT"};
@@ -124,6 +175,7 @@ async function load() {
     const s = el("section", {}, ...Object.entries(sections).flatMap(([title, fields]) =>
       [card(title, ...fields.map(field))]));
     s.dataset.page = page;
+    if (page === "Server") homeCards(s);
     return s;
   });
   const last = about();
@@ -131,14 +183,15 @@ async function load() {
   $("form").replaceChildren(...pages, last);
   mark();
   show();
+  checkStatus();
 }
 
 $("form").onsubmit = async e => {
   e.preventDefault();
-  const changes = Object.fromEntries(Object.entries(inputs)
-    .filter(([, i]) => i.value !== i.dataset.was).map(([name, i]) => [name, i.value]));
+  const changes = pending();
   if (!Object.keys(changes).length) { $("msg").textContent = "Nothing has changed."; return; }
-  const res = await fetch("/gui/config", {method: "POST", headers: {"Content-Type": "application/json", "X-GUI": "1"}, body: JSON.stringify(changes)});
+  $("msg").textContent = "Saving.";
+  const res = await post("/gui/config", changes);
   const body = await res.json();
   if (res.ok) await load();
   $("msg").textContent = body.message || body.detail;

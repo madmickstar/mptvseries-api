@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import logging
 import re
+from collections.abc import Callable
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from typing import Any
@@ -43,7 +44,7 @@ from .errors import UpstreamUnavailable
 from .fanart import ASSET_HOST, FanartClient
 from .gui import build_router
 from .langs import LANGUAGE_CODE_KEYS, LanguageRecordView, language_record_view
-from .logsetup import configure_logging
+from .logsetup import configure_logging, resolve_level
 from .search import SeriesSearch
 from .series import SeriesBuilder
 from .tmdb import LANGUAGES, NOTICE, TmdbClient, TmdbSearch, TmdbSeriesBuilder, TmdbUpdatesBuilder
@@ -168,6 +169,43 @@ class AppState:
     series: SeriesBuilder
     search: SeriesSearch | TmdbSearch
     updates: UpdatesBuilder
+    tmdb: TmdbClient | None = None
+    fanart: FanartClient | None = None
+    #: Requests still using this state, and whether a reload has replaced it.
+    active: int = 0
+    retired: bool = False
+
+    async def aclose(self) -> None:
+        await self.client.aclose()
+        if self.tmdb:
+            await self.tmdb.aclose()
+        if self.fanart:
+            await self.fanart.aclose()
+        await self.images.aclose()
+
+
+class PinState:
+    """Give each request one AppState for its whole life, so a reload cannot change it half way through.
+
+    A replaced state is closed by whichever request finishes with it last.
+    """
+
+    def __init__(self, app: Any) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        current: AppState | None = getattr(scope["app"].state, "proxy", None) if "app" in scope else None
+        if scope["type"] != "http" or current is None:
+            await self.app(scope, receive, send)
+            return
+        scope["mptvseries_state"] = current
+        current.active += 1
+        try:
+            await self.app(scope, receive, send)
+        finally:
+            current.active -= 1
+            if current.retired and not current.active:
+                await current.aclose()
 
 
 # --------------------------------------------------------------------- middleware
@@ -266,9 +304,7 @@ def _mask_key_segment(path: str, key_segment: str | None) -> str:
 
 
 # ---------------------------------------------------------------------- lifespan
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    settings: Settings = app.state.settings
+def _build_state(settings: Settings) -> AppState:
     cache = TTLCache(max_entries=8192)
     client = V4Client(settings, cache)
     tmdb = TmdbClient(settings, cache) if settings.metadata_provider == "tmdb" else None
@@ -286,10 +322,42 @@ async def lifespan(app: FastAPI):
         series=TmdbSeriesBuilder(tmdb, settings, fanart) if tmdb else SeriesBuilder(client, settings),
         search=TmdbSearch(tmdb, settings) if tmdb else SeriesSearch(client, settings),
         updates=TmdbUpdatesBuilder(tmdb, settings) if tmdb else UpdatesBuilder(client, settings),
+        tmdb=tmdb,
+        fanart=fanart,
     )
-    app.state.proxy = state
     if tmdb:
         log.info(NOTICE)
+    return state
+
+
+async def reload_settings(app: FastAPI) -> Settings:
+    """Read the settings again and apply them without restarting.
+
+    Nothing changes if they are invalid. HOST, PORT and the certificate belong to the listening socket, so
+    those still need a restart.
+    """
+    settings: Settings = app.state.load_settings()
+    level = resolve_level(settings.log_level)
+    old: AppState | None = getattr(app.state, "proxy", None)
+    configure_logging(settings)
+    # uvicorn sets its own loggers' levels at startup, which would otherwise outlive the old LOG_LEVEL.
+    for name in ("uvicorn.error", "uvicorn.access"):
+        if logging.getLogger(name).level:
+            logging.getLogger(name).setLevel(level)
+    if old is not None:
+        app.state.proxy = _build_state(settings)
+        old.retired = True
+        if not old.active:
+            await old.aclose()
+    app.state.settings = settings
+    log.info("settings reloaded (metadata_provider=%s)", settings.metadata_provider)
+    return settings
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    settings: Settings = app.state.settings
+    app.state.proxy = _build_state(settings)
 
     log.info(
         "mptvseries_api %s ready (season_type=%s actors=%s banners_in_updates=%s)",
@@ -301,16 +369,12 @@ async def lifespan(app: FastAPI):
     try:
         yield
     finally:
-        await client.aclose()
-        if tmdb:
-            await tmdb.aclose()
-        if fanart:
-            await fanart.aclose()
-        await state.images.aclose()
+        await app.state.proxy.aclose()
 
 
 # ------------------------------------------------------------------- app factory
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(settings: Settings | None = None, load: Callable[[], Settings] = Settings) -> FastAPI:
+    """`load` reads the settings again on reload; the CLI passes one that keeps its command line overrides."""
     resolved = settings or get_settings()
     # Handlers go on the root logger so uvicorn's own records (startup + one line per request)
     # land in the rotating file too. cli.py has to hand uvicorn `log_config=None` for that to hold.
@@ -325,8 +389,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         openapi_url="/debug/openapi.json",
     )
     app.state.settings = resolved
+    app.state.load_settings = load
+    app.add_middleware(PinState)
     app.add_middleware(CollapseSlashes)
-    app.include_router(build_router(resolved))
+    app.include_router(build_router(resolved, lambda: app.state.settings, lambda: reload_settings(app)))
 
     _register_error_handlers(app)
     _register_routes(app)
@@ -492,7 +558,7 @@ def _failure_response(request: Request, reason: str, status: int, *, upstream_st
 # ------------------------------------------------------------------------ routes
 def _register_routes(app: FastAPI) -> None:
     def state(request: Request) -> AppState:
-        return request.app.state.proxy
+        return request.scope.get("mptvseries_state") or request.app.state.proxy
 
     def public_base(request: Request) -> str:
         configured = state(request).settings.public_base_url

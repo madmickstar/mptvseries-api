@@ -19,6 +19,15 @@ README §Development and read what they print (trap 84: a number written into pr
   `check_version.py --require-tag` → `git tag -a vX.Y.Z` → rebuild artifacts from the tagged tree → push branch AND
   tags (`git push origin master && git push origin --tags`; a branch push publishes no tags, trap 37).
 
+## [0.8.0] - 2026-12-22
+
+- **Changed:** saving in the GUI now applies the settings straight away. Only `HOST`, `PORT`, `SSL_CERTFILE` and
+  `SSL_KEYFILE` still need a restart.
+- **Changed:** the metadata provider selector moved to the top of the Home page.
+- **Added:** a provider status card on the Home page that tests the API keys, with "Check again" and
+  "Reload settings" buttons.
+- **Fixed:** the GUI could save an unknown `LOG_LEVEL`, which stopped the next start.
+
 ## [0.7.0] - 2026-12-22
 
 - **Changed:** new GUI layout with a left menu, cards, a logo and favicon, and an About page with a project

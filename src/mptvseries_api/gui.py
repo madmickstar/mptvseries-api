@@ -1,4 +1,4 @@
-"""Settings GUI, served at /. Reads and writes `.env`; changes apply after a restart."""
+"""Settings GUI, served at /. Reads and writes `.env`, then reloads it without a restart."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ import secrets
 import shutil
 import sys
 import tempfile
+from collections.abc import Awaitable, Callable
 from pathlib import Path
 from typing import Any, get_args
 
@@ -19,19 +20,23 @@ from pydantic import ValidationError
 
 from . import __version__
 from .config import Settings
+from .logsetup import resolve_level
+from .status import check_providers
 
 STATIC = Path(__file__).parent / "static"
 ENV_FILE = Path(".env")
 LOOPBACK = {"127.0.0.1", "::1", "localhost"}
+# Belong to the listening socket, so a reload cannot change them.
+NEEDS_RESTART = ("host", "port", "ssl_certfile", "ssl_keyfile")
 SECRETS = {"tvdb_api_key", "tvdb_pin", "tmdb_token", "fanart_api_key", "fanart_client_key"}
 
 PAGES: dict[str, dict[str, str]] = {
     "Server": {
+        "Metadata provider": "metadata_provider",
         "Address": "host port public_base_url",
         "Certificates": "ssl_certfile ssl_keyfile",
     },
     "Providers": {
-        "Metadata provider": "metadata_provider",
         "TheTVDB": "tvdb_api_key tvdb_pin tvdb_v4_base_url tvdb_artwork_origin",
         "TMDb": "tmdb_token tmdb_base_url tmdb_image_origin",
         "fanart.tv": "fanart_api_key fanart_client_key fanart_base_url",
@@ -108,7 +113,7 @@ def save(changes: dict[str, str], env_file: Path) -> None:
     os.close(handle)
     try:
         Path(tmp).write_text("\n".join(lines) + "\n", encoding="utf-8")
-        Settings(_env_file=tmp)  # type: ignore[call-arg]
+        resolve_level(Settings(_env_file=tmp).log_level)  # type: ignore[call-arg]
         if env_file.exists():
             shutil.copymode(env_file, tmp)
         os.replace(tmp, env_file)
@@ -116,9 +121,35 @@ def save(changes: dict[str, str], env_file: Path) -> None:
         Path(tmp).unlink(missing_ok=True)
 
 
-def build_router(running: Settings) -> APIRouter:
+def _errors(exc: ValidationError) -> str:
+    return "; ".join(e["msg"].removeprefix("Value error, ") for e in exc.errors())
+
+
+def build_router(
+    started: Settings, current: Callable[[], Settings], reload: Callable[[], Awaitable[Settings]]
+) -> APIRouter:
+    def restart_needed() -> list[str]:
+        return [n.upper() for n in NEEDS_RESTART if getattr(current(), n) != getattr(started, n)]
+
+    def check_header(request: Request) -> None:
+        # A custom header cannot be sent cross-site without CORS, which is not enabled.
+        if request.headers.get("x-gui") != "1":
+            raise HTTPException(403, "Missing X-GUI header")
+
+    async def apply(done: str) -> dict[str, str]:
+        try:
+            await reload()
+        except ValidationError as exc:
+            raise HTTPException(422, f"Not applied: {_errors(exc)}") from None
+        except (ValueError, OSError) as exc:
+            raise HTTPException(422, f"Not applied: {exc}") from None
+        waiting = restart_needed()
+        if waiting:
+            return {"message": f"{done} Restart mptvseries-api to apply {', '.join(waiting)}."}
+        return {"message": done}
+
     def guard(request: Request) -> None:
-        password = running.gui_password
+        password = current().gui_password
         if password:
             scheme, _, token = request.headers.get("authorization", "").partition(" ")
             try:
@@ -136,7 +167,7 @@ def build_router(running: Settings) -> APIRouter:
     router = APIRouter(dependencies=[Depends(guard)], include_in_schema=False)
 
     def logo_path(name: str) -> Path | None:
-        custom = running.tmdb_logo_path if name == "tmdb" else None
+        custom = current().tmdb_logo_path if name == "tmdb" else None
         candidates = [Path(custom)] if custom else []
         candidates += [STATIC / "logos" / f"{name}{ext}" for ext in (".svg", ".png")]
         return next((p for p in candidates if p.is_file()), None)
@@ -152,12 +183,12 @@ def build_router(running: Settings) -> APIRouter:
     @router.get("/gui/config")
     def config() -> dict[str, Any]:
         try:
-            current = Settings()
+            saved = Settings()
         except ValidationError:
-            current = running
+            saved = current()
         return {
             "pages": {
-                page: {title: [_field(n, current) for n in names.split()] for title, names in sections.items()}
+                page: {title: [_field(n, saved) for n in names.split()] for title, names in sections.items()}
                 for page, sections in PAGES.items()
             },
             "logos": [n for n in ("tvdb", "tmdb", "fanart") if logo_path(n)],
@@ -169,18 +200,25 @@ def build_router(running: Settings) -> APIRouter:
             },
         }
 
+    @router.get("/gui/status")
+    async def status() -> dict[str, Any]:
+        return {"providers": await check_providers(current()), "restart_needed": restart_needed()}
+
     @router.post("/gui/config")
-    def update(changes: dict[str, str], request: Request) -> dict[str, str]:
-        # A custom header cannot be sent cross-site without CORS, which is not enabled.
-        if request.headers.get("x-gui") != "1":
-            raise HTTPException(403, "Missing X-GUI header")
+    async def update(changes: dict[str, str], request: Request) -> dict[str, str]:
+        check_header(request)
         try:
             save(changes, ENV_FILE)
         except ValidationError as exc:
-            raise HTTPException(422, "; ".join(e["msg"] for e in exc.errors())) from None
+            raise HTTPException(422, _errors(exc)) from None
         except (ValueError, OSError) as exc:
             raise HTTPException(422, str(exc)) from None
-        return {"message": "Saved. Restart mptvseries-api to apply."}
+        return await apply("Saved and applied.")
+
+    @router.post("/gui/reload")
+    async def reload_now(request: Request) -> dict[str, str]:
+        check_header(request)
+        return await apply("Settings reloaded.")
 
     @router.get("/gui/favicon.svg")
     def favicon() -> FileResponse:

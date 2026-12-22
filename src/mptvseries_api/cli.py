@@ -146,7 +146,11 @@ def cmd_serve(args: argparse.Namespace) -> int:
 
     from .app import create_app
 
-    app = create_app(settings)
+    def load() -> Settings:
+        get_settings.cache_clear()
+        return settings_with_cli_overrides(args)
+
+    app = create_app(settings, load)
     uvicorn.run(
         app,
         host=host,
