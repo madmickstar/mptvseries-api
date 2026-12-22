@@ -475,7 +475,7 @@ src/mptvseries_api/
 
 ## Versions and releases
 
-**Current release: `0.6.0`.** The number lives in exactly one place, `src/mptvseries_api/__init__.py`
+**Current release: `0.6.1`.** The number lives in exactly one place, `src/mptvseries_api/__init__.py`
 (`__version__`), and everything else about a release is derived from it — which is why bumping it is a one-line
 change here rather than a hunt through files that quoted the old number:
 
@@ -494,7 +494,7 @@ current state must be updated with a bump; lines recording what an earlier build
   field all read `__version__`. A running proxy tells you which release it is:
 
   ```bash
-  mptvseries-api --version          # mptvseries_api 0.6.0
+  mptvseries-api --version          # mptvseries_api 0.6.1
   curl -sk https://localhost:8443/debug/openapi.json | python3 -c "import sys,json;print(json.load(sys.stdin)['info']['version'])"
   ```
 
@@ -522,10 +522,10 @@ To release:
 ```bash
 python3 tools/check_version.py                       # green before you touch anything
 # set __version__ in src/mptvseries_api/__init__.py, add a matching CHANGELOG.md section
-git commit -am "Release v0.6.0"
+git commit -am "Release v0.6.1"
 python3 tools/check_version.py --require-tag         # tells you the tag is missing
-git tag -a v0.6.0 -m "mptvseries-api v0.6.0"
-git push origin master && git push origin v0.6.0     # tags do not travel with a normal branch push
+git tag -a v0.6.1 -m "mptvseries-api v0.6.1"
+git push origin master && git push origin v0.6.1     # tags do not travel with a normal branch push
 ```
 
 ## Naming

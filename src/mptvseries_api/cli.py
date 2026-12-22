@@ -107,6 +107,17 @@ def settings_with_cli_overrides(args: argparse.Namespace) -> Settings:
     return Settings(**merged)  # type: ignore[arg-type]
 
 
+def event_loop_for(platform: str) -> str:
+    """The `loop` setting for uvicorn.
+
+    Windows' default Proactor loop calls `socket.shutdown()` while dropping a connection. If the client has
+    already reset it, that raises WinError 10054, logs a traceback and skips closing the socket and
+    detaching it from the server. The selector loop has no such step. It handles at most 512 sockets on
+    Windows, far more than a home proxy needs.
+    """
+    return "asyncio:SelectorEventLoop" if platform == "win32" else "auto"
+
+
 def cmd_serve(args: argparse.Namespace) -> int:
     import uvicorn
 
@@ -142,6 +153,7 @@ def cmd_serve(args: argparse.Namespace) -> int:
         port=port,
         ssl_certfile=ssl_certfile,
         ssl_keyfile=ssl_keyfile,
+        loop=event_loop_for(sys.platform),
         # int, so uvicorn cannot re-map a level name differently from resolve_level's.
         log_level=log_level,
         # `log_config=None` is load-bearing, not tidiness. uvicorn's default log_config runs its own

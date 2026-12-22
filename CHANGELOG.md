@@ -19,6 +19,12 @@ README §Development and read what they print (trap 84: a number written into pr
   `check_version.py --require-tag` → `git tag -a vX.Y.Z` → rebuild artifacts from the tagged tree → push branch AND
   tags (`git push origin master && git push origin --tags`; a branch push publishes no tags, trap 37).
 
+## [0.6.1] - 2026-12-22
+
+- **Fixed** (Windows): a client dropping its connection logged `ConnectionResetError: [WinError 10054]` from
+  asyncio and left the socket unclosed. The server now uses the selector event loop on Windows.
+- **Changed:** requires `uvicorn>=0.36`. Run `install.bat` again after updating.
+
 ## [0.6.0] - 2026-12-22
 
 - **Changed:** the settings GUI is now the default page at `/` (`/gui` redirects there). The plain credits
