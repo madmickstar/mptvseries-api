@@ -85,6 +85,8 @@ jobs:
       # No package install: check_version.py is stdlib-only and deliberately import-free, so the version gate
       # does not depend on the dependency set being resolvable.
       - run: python3 tools/check_version.py
+      - if: startsWith(github.ref, 'refs/tags/v')
+        run: git fetch --force origin "refs/tags/${GITHUB_REF_NAME}:refs/tags/${GITHUB_REF_NAME}"
       # Only meaningful on a tag push; on a branch commit there is legitimately no tag for it yet.
       - if: startsWith(github.ref, 'refs/tags/v')
         run: python3 tools/check_version.py --require-tag
