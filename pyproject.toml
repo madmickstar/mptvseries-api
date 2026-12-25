@@ -106,6 +106,9 @@ include = [
     ".env.example",
     "certs/README.md",
     "docs/route-map.md",
+    "docs/how-it-works.md",
+    "docs/install-windows.md",
+    "docs/install-linux.md",
     "docs/reference/upstream-csharp.md",
     "docs/reference/vendored-blob-attestation.json",
 ]

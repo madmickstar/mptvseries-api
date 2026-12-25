@@ -1,5 +1,5 @@
 # systemd unit for mptvseries-api. Assumes the app is in /opt/mptvseries-api with its virtualenv in .venv
-# and runs as the user "mptvseries". See README "Run as a Linux service".
+# and runs as the user "mptvseries". See docs/install-linux.md.
 [Unit]
 Description=mptvseries-api metadata proxy for MP-TVSeries
 Wants=network-online.target

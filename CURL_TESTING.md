@@ -38,7 +38,7 @@ every time", not a defect in the proxy.
 
 ```bash
 # Extract the source zip (Windows: tar -xf mptvseries_api-src-0.2.0.zip, same command on cmd.exe).
-# That zip is built from the tag (README §Versions and releases); if your dist folder still holds only
+# That zip is built from the tag (see CHANGELOG.md); if your dist folder still holds only
 # an older build, use that name here and expect `--version` to report that version instead.
 unzip mptvseries_api-src-0.2.0.zip -d tvdb && cd tvdb
 
@@ -67,7 +67,7 @@ mptvseries-api serve                  # binds 0.0.0.0:8443 by default; keep this
 Windows note: run `serve` in its own cmd window, and every `curl` step from a second window.
 
 > **TLS reality check.** These steps use plain HTTP because curl makes the JSON/XML easy to read. The
-> plugin itself force-upgrades mirror URLs to `https://` (`DBOnlineMirrors.cs:136,166–168`) — see README §TLS
+> plugin itself force-upgrades mirror URLs to `https://` (`DBOnlineMirrors.cs:136,166–168`) — see README §PKI
 > and `docs/route-map.md` TRAP A. For MP-TVSeries testing you must serve with a cert the MediaPortal host
 > trusts (mkcert works); for curl-only testing, HTTP is fine.
 

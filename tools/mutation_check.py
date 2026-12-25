@@ -23,7 +23,7 @@ EXIT CODES (same 0/1/2 convention as tools/check_version.py — trap 39: never f
 Target-not-found is reported distinctly because source lines move. If this tool starts exiting 2 after you edit
 `app.py`, that means its targets need re-deriving from the current source; it does NOT mean a guard broke.
 
-DELIBERATELY NOT IN CI, and not in README §Development's ordinary gate list: it runs the suite once per mutation,
+DELIBERATELY NOT IN CI (see docs/how-it-works.md §Development): it runs the suite once per mutation,
 so cost scales with the table below. Run it when a guard is added, when a fix is reverted, or before publishing.
 """
 

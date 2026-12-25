@@ -333,7 +333,7 @@ else
 fi
 
 # Which log file is THIS server actually writing? Found by evidence, not by a plausible path.
-# A relative LOG_FILE resolves against the directory `serve` was started in (README §Logging), so
+# A relative LOG_FILE resolves against the directory `serve` was started in (docs/how-it-works.md §Logging), so
 # guessing "logs/mptvseries_api.log near this script" can open an older run's log and every log-based check
 # then passes while reading a file the server never touches. Instead: send one request carrying a unique
 # canary, and accept only a candidate log that contains it.
@@ -875,7 +875,7 @@ for wtype in day week month all; do
     if [ -n "$U_DEGRADED" ] && [ "$U_DEGRADED" != "-" ]; then
         record WARN "updates_$wtype reports no hidden degradation in x-mptvseries-api-upstream" \
             "degraded=[-] on a healthy run" "degraded=[$U_DEGRADED]" \
-            "the proxy lost part of this answer and said so; that is correct behaviour, but it is worth reading (banners_in_updates is opt-in: see --help / README §Configuration)"
+            "the proxy lost part of this answer and said so; that is correct behaviour, but it is worth reading (banners_in_updates is opt-in: see --help / docs/how-it-works.md §Configuration)"
     elif printf '%s' "$UHDR" | grep -qE '^endpoint=updates type='"$wtype"' series=[0-9]+ episodes=[0-9]+ banners=[0-9]+ empty=[01] degraded=\[-\]( since=[0-9]+ lookback_days=[0-9]+ clamped=[01])?$'; then
         record PASS "updates_$wtype reports no hidden degradation in x-mptvseries-api-upstream" \
             "degraded=[-] on a healthy run" "$(scrub "$UHDR")" ""

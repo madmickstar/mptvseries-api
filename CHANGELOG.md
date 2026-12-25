@@ -2,7 +2,7 @@
 
 One line per change, newest release first. This file exists for **development**: what a release *is*, not what it
 weighed. Gate results, byte sizes and pass counts are deliberately NOT recorded here — re-run the gates in
-README §Development and read what they print (trap 84: a number written into prose stops being true).
+docs/how-it-works.md §Development and read what they print (trap 84: a number written into prose stops being true).
 
 ## Versioning
 
@@ -18,6 +18,12 @@ README §Development and read what they print (trap 84: a number written into pr
 - **Release procedure:** set `__version__` → add a matching `## X.Y.Z - YYYY-MM-DD` section here → commit →
   `check_version.py --require-tag` → `git tag -a vX.Y.Z` → rebuild artifacts from the tagged tree → push branch AND
   tags (`git push origin master && git push origin --tags`; a branch push publishes no tags, trap 37).
+
+## [0.9.1] - 2026-12-25
+
+- **Changed:** the README is now a short overview. Install steps moved to `docs/install-windows.md` and
+  `docs/install-linux.md`, and the technical detail to `docs/how-it-works.md`.
+- **Removed:** the README sections on versions and releases, upgrading from `thetvdb_apiv1`, and naming.
 
 ## [0.9.0] - 2026-12-22
 

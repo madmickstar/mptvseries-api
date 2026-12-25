@@ -342,7 +342,7 @@ if ($credState -eq 'authenticated') {
 }
 
 # Which log file is THIS server writing? Found by evidence, not by a plausible path. A relative
-# LOG_FILE resolves against the directory `serve` started in (README Logging section), so guessing can
+# LOG_FILE resolves against the directory `serve` started in (docs/how-it-works.md, Logging), so guessing can
 # open an older run's log and every log-based check then passes while reading a file the server never touches.
 $canary = 'canary-' + (Get-Date).ToString('HHmmss') + '-' + (Get-Random)
 [void](Invoke-CurlExe -Method GET -Url "$Base/api/$Key/mirrors.xml?canary=$canary")
