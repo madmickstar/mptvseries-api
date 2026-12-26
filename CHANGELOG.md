@@ -19,6 +19,11 @@ docs/how-it-works.md §Development and read what they print (trap 84: a number w
   `check_version.py --require-tag` → `git tag -a vX.Y.Z` → rebuild artifacts from the tagged tree → push branch AND
   tags (`git push origin master && git push origin --tags`; a branch push publishes no tags, trap 37).
 
+## [0.9.2] - 2026-12-26
+
+- **Added:** CI, licence and Python version badges under the README banner.
+- **Fixed:** the CI version check failed on tag pushes because the checkout lost the annotated tag.
+
 ## [0.9.1] - 2026-12-25
 
 - **Changed:** the README is now a short overview. Install steps moved to `docs/install-windows.md` and

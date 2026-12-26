@@ -1,5 +1,9 @@
 ![MPTVSeries-API](src/mptvseries_api/static/banner.svg)
 
+[![CI](https://github.com/madmickstar/mptvseries-api/actions/workflows/ci.yml/badge.svg)](https://github.com/madmickstar/mptvseries-api/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+![Python 3.10 | 3.11 | 3.12](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)
+
 - [mptvseries-api](#mptvseries-api)
 - [Metadata providers](#metadata-providers)
 - [Settings GUI](#settings-gui)
